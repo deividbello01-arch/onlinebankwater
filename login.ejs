@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaterBank | Acceso Ejecutivo</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-zinc-950 text-zinc-100 flex flex-col min-h-screen">
+
+  <!-- Header Include -->
+  <%- include('partials/header') %>
+
+  <!-- Login Main Container -->
+  <main class="flex-grow flex items-center justify-center py-16 px-6">
+    <div class="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-2xl p-8 space-y-8 shadow-xl relative">
+      
+      <!-- Logo and Header -->
+      <div class="text-center space-y-2">
+        <div class="inline-flex items-center gap-2">
+          <svg class="w-7 h-7 text-sky-400 fill-current drop-shadow-[0_0_8px_rgba(56,189,248,0.4)]" viewBox="0 0 24 24">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+          </svg>
+          <span class="text-2xl font-extrabold tracking-wider text-zinc-100">Water<span class="text-sky-400 font-medium">Bank</span></span>
+        </div>
+        <h2 class="text-zinc-400 text-xs font-semibold uppercase tracking-widest pt-2">Banca en Línea</h2>
+      </div>
+
+      <!-- Error Message -->
+      <% if (error) { %>
+        <div class="bg-red-950/20 border border-red-900/40 text-red-400 text-sm px-4 py-3 rounded-xl flex items-center gap-2">
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+          <span><%= error %></span>
+        </div>
+      <% } %>
+
+      <!-- Form -->
+      <form action="/login" method="POST" class="space-y-6" id="loginForm">
+        
+        <!-- Client Code -->
+        <div class="space-y-2">
+          <label for="idClient" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Código de Cliente (6 dígitos)</label>
+          <input 
+            type="text" 
+            name="idClient" 
+            id="idClient" 
+            maxlength="6"
+            placeholder="Ej. 123456"
+            required
+            class="w-full bg-zinc-950 border border-zinc-800 focus:border-sky-500/50 rounded-xl px-4 py-3 text-zinc-100 placeholder-zinc-700 outline-none transition-all text-center tracking-widest text-lg font-mono"
+          >
+        </div>
+
+        <!-- PIN (Readonly + Virtual Keypad Controlled) -->
+        <div class="space-y-2">
+          <label for="pin" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">PIN de Seguridad (4 dígitos)</label>
+          <div class="relative">
+            <input 
+              type="password" 
+              name="pin" 
+              id="pin" 
+              maxlength="4" 
+              readonly
+              placeholder="••••"
+              required
+              class="w-full bg-zinc-950 border border-zinc-800 focus:border-sky-500/50 rounded-xl px-4 py-3 text-zinc-100 placeholder-zinc-700 outline-none transition-all text-center tracking-widest text-xl font-mono select-none"
+            >
+          </div>
+        </div>
+
+        <!-- Teclado Numérico Interactivo -->
+        <div class="py-2">
+          <div class="keypad-container">
+            <button type="button" class="keypad-btn btn-num" data-val="1">1</button>
+            <button type="button" class="keypad-btn btn-num" data-val="2">2</button>
+            <button type="button" class="keypad-btn btn-num" data-val="3">3</button>
+            
+            <button type="button" class="keypad-btn btn-num" data-val="4">4</button>
+            <button type="button" class="keypad-btn btn-num" data-val="5">5</button>
+            <button type="button" class="keypad-btn btn-num" data-val="6">6</button>
+            
+            <button type="button" class="keypad-btn btn-num" data-val="7">7</button>
+            <button type="button" class="keypad-btn btn-num" data-val="8">8</button>
+            <button type="button" class="keypad-btn btn-num" data-val="9">9</button>
+            
+            <button type="button" class="keypad-btn keypad-btn-action" id="btn-clear">C</button>
+            <button type="button" class="keypad-btn btn-num" data-val="0">0</button>
+            <button type="button" class="keypad-btn keypad-btn-action" id="btn-backspace">⌫</button>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="w-full py-3.5 rounded-xl btn-sky-minimal text-sm font-bold shadow-md transition-all">
+          Acceder de Forma Segura
+        </button>
+
+      </form>
+      
+      <!-- Informational Demo Accounts Hint -->
+      <div class="pt-4 border-t border-zinc-800/60 text-center text-xs text-zinc-500 space-y-1">
+        <p>Cuentas de demostración académica:</p>
+        <div class="grid grid-cols-2 gap-x-2 text-[10px]">
+          <p class="font-mono text-zinc-400 text-left">ID: 101001 | PIN: 1111 (Profesora)</p>
+          <p class="font-mono text-zinc-400 text-left">ID: 404004 | PIN: 4444 (Kenly)</p>
+          <p class="font-mono text-zinc-400 text-left">ID: 202002 | PIN: 2222 (Paul)</p>
+          <p class="font-mono text-zinc-400 text-left">ID: 505005 | PIN: 5555 (Winanyer)</p>
+          <p class="font-mono text-zinc-400 text-left">ID: 303003 | PIN: 3333 (Deivid)</p>
+          <p class="font-mono text-zinc-400 text-left">ID: 606006 | PIN: 6666 (Lia)</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer Include -->
+  <%- include('partials/footer') %>
+
+  <!-- Client-side Javascript for virtual keypad -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const pinInput = document.getElementById('pin');
+      const numButtons = document.querySelectorAll('.btn-num');
+      const clearButton = document.getElementById('btn-clear');
+      const backspaceButton = document.getElementById('btn-backspace');
+
+      numButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          if (pinInput.value.length < 4) {
+            pinInput.value += button.getAttribute('data-val');
+          }
+        });
+      });
+
+      clearButton.addEventListener('click', () => {
+        pinInput.value = '';
+      });
+
+      backspaceButton.addEventListener('click', () => {
+        pinInput.value = pinInput.value.slice(0, -1);
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaterBank | Banca Digital Premium Colegial</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-zinc-950 text-zinc-100 flex flex-col min-h-screen">
+
+  <!-- Header Include -->
+  <%- include('partials/header') %>
+
+  <!-- Hero Section -->
+  <section class="relative py-24 md:py-36 px-6 overflow-hidden border-b border-zinc-900">
+    <div class="max-w-5xl mx-auto text-center space-y-8 relative z-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-semibold text-sky-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+        Banca Digital Colegial Premium
+      </div>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-none text-zinc-100">
+        Simplicidad ejecutiva.<br>
+        <span class="text-sky-gradient">Experiencia Premium.</span>
+      </h1>
+      <p class="text-zinc-400 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
+        Bienvenidos a <span class="text-zinc-100 font-semibold">WaterBank</span>, la banca digital que fusiona <span class="text-sky-400 font-semibold">innovación tecnológica, seguridad avanzada y confianza absoluta</span>. Redefinimos las finanzas para los profesionales del mañana bajo un entorno ultra-minimalista, ágil y de alta fiabilidad.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+        <a href="/login" class="w-full sm:w-auto px-8 py-3.5 rounded-lg btn-sky-minimal text-sm font-bold shadow-md text-center">
+          Iniciar Sesión
+        </a>
+        <a href="#tarjetas" class="w-full sm:w-auto px-8 py-3.5 rounded-lg border border-zinc-800 text-zinc-300 hover:text-zinc-100 hover:border-zinc-700 text-sm font-semibold text-center transition-all">
+          Explorar Productos
+        </a>
+      </div>
+    </div>
+    <!-- Subtle background glows -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-sky-500/5 blur-[120px] rounded-full pointer-events-none"></div>
+  </section>
+
+  <!-- Misión y Visión -->
+  <section id="mision-vision" class="py-20 px-6 max-w-7xl mx-auto w-full border-b border-zinc-900 scroll-mt-20 reveal-on-scroll">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Misión -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-8 hover:border-sky-500/20 transition-all duration-300 space-y-4">
+        <div class="w-12 h-12 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+        </div>
+        <h3 class="text-xl font-bold text-zinc-100">Nuestra Misión</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Brindar servicios financieros accesibles, seguros y personalizados para ayudar a las personas a alcanzar sus metas económicas de forma eficiente y responsable.
+        </p>
+      </div>
+
+      <!-- Visión -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-8 hover:border-sky-500/20 transition-all duration-300 space-y-4">
+        <div class="w-12 h-12 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+        </div>
+        <h3 class="text-xl font-bold text-zinc-100">Nuestra Visión</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Ser un banco líder en innovación financiera, reconocido por su excelente servicio al cliente, tecnología avanzada y un firme compromiso con la comunidad.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nuestros Servicios -->
+  <section id="servicios" class="py-20 px-6 max-w-7xl mx-auto w-full border-b border-zinc-900 space-y-16 scroll-mt-20 reveal-on-scroll">
+    <div class="text-center space-y-4 max-w-2xl mx-auto">
+      <h2 class="text-3xl font-bold tracking-tight text-zinc-100">Nuestros Servicios</h2>
+      <p class="text-zinc-400 text-sm leading-relaxed">
+        Soluciones financieras modernas estructuradas para satisfacer cada una de tus necesidades, ofreciendo tasas competitivas y beneficios exclusivos.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Cuentas de Ahorro -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4 hover:border-sky-500/20 transition-all duration-300">
+        <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+        </div>
+        <h3 class="text-lg font-bold text-zinc-100">Cuentas de Ahorro</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Haz crecer tus fondos con nuestras cuentas de ahorro de alto rendimiento. Herramientas de ahorro programado automático y cero comisiones de mantenimiento.
+        </p>
+      </div>
+
+      <!-- Cuentas Corrientes -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4 hover:border-sky-500/20 transition-all duration-300">
+        <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+        </div>
+        <h3 class="text-lg font-bold text-zinc-100">Cuentas Corrientes</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Flexibilidad absoluta para tus transacciones diarias. Emisión de chequeras, sobregiros autorizados y acceso total a tu banca en línea 24/7.
+        </p>
+      </div>
+
+      <!-- Préstamos Personalizados -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4 hover:border-sky-500/20 transition-all duration-300">
+        <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        </div>
+        <h3 class="text-lg font-bold text-zinc-100">Préstamos Personalizados</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Financiamiento a tu medida con tasas competitivas y plazos flexibles. Desembolso digital inmediato para vehículos, estudios o proyectos personales.
+        </p>
+      </div>
+
+      <!-- Seguros -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4 hover:border-sky-500/20 transition-all duration-300">
+        <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+        </div>
+        <h3 class="text-lg font-bold text-zinc-100">Seguros Premium</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Protege lo que más quieres con nuestras pólizas de salud, vida, hogar, vehículos y mascotas, configurables directamente desde tu portal digital.
+        </p>
+      </div>
+
+      <!-- Tarjetas de Débito y Crédito -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4 hover:border-sky-500/20 transition-all duration-300">
+        <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+        </div>
+        <h3 class="text-lg font-bold text-zinc-100">Tarjetas de Débito y Crédito</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Nuestra exclusiva suite de tarjetas físicas y digitales te brinda poder de compra global, cashback en categorías favoritas y soporte en todo momento.
+        </p>
+      </div>
+
+      <!-- Tasas Competitivas y Beneficios -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6 space-y-4 hover:border-sky-500/20 transition-all duration-300">
+        <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+        </div>
+        <h3 class="text-lg font-bold text-zinc-100">Tasas y Beneficios Exclusivos</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Disfruta de las tasas de interés pasivas más competitivas para tus inversiones y de los beneficios exclusivos del club de socios y banca estudiantil.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Catálogo de Tarjetas -->
+  <section id="tarjetas" class="py-20 px-6 max-w-7xl mx-auto w-full space-y-16 reveal-on-scroll">
+    <div class="text-center space-y-4 max-w-2xl mx-auto">
+      <h2 class="text-3xl font-bold tracking-tight text-zinc-100">Nuestras Tarjetas</h2>
+      <p class="text-zinc-400 text-sm leading-relaxed">
+        Una colección exclusiva diseñada para cubrir desde tus primeros consumos de estudio hasta soluciones transaccionales corporativas y protección especial para tus mascotas.
+      </p>
+    </div>
+
+    <!-- Grid de Tarjetas (6 Variedades) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Water Start -->
+      <div class="bg-zinc-900 border border-zinc-800/80 rounded-xl p-6 flex flex-col justify-between hover:border-sky-500/20 transition-all duration-300 group">
+        <div class="space-y-6">
+          <div class="card-aura-base card-aura-start shadow-sm">
+            <!-- Esquina Transversal Tricolor -->
+            <div class="card-tricolor-stripe">
+              <div class="stripe-blue"></div>
+              <div class="stripe-white"></div>
+              <div class="stripe-red"></div>
+            </div>
+            <div class="flex justify-between items-start">
+              <span class="text-xs font-bold tracking-wider opacity-85">WATER START</span>
+              <div class="card-chip"></div>
+            </div>
+            <div class="text-right">
+              <span class="text-sm font-semibold opacity-75">Crédito</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-lg font-bold text-zinc-100">Water Start</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Diseñada para estudiantes que inician su historial crediticio. Cero costos de anualidad, control de gastos digital en tiempo real y seguro de compras básicas incorporado.
+            </p>
+          </div>
+        </div>
+        <div class="pt-6 border-t border-zinc-800/60 mt-6 flex justify-between items-center text-xs">
+          <span class="text-zinc-500">Anualidad: RD$ 0</span>
+          <span class="text-sky-400 font-semibold group-hover:underline">Banca Estudiantil</span>
+        </div>
+      </div>
+
+      <!-- Water Select -->
+      <div class="bg-zinc-900 border border-zinc-800/80 rounded-xl p-6 flex flex-col justify-between hover:border-sky-500/20 transition-all duration-300 group">
+        <div class="space-y-6">
+          <div class="card-aura-base card-aura-select shadow-sm">
+            <!-- Esquina Transversal Tricolor -->
+            <div class="card-tricolor-stripe">
+              <div class="stripe-blue"></div>
+              <div class="stripe-white"></div>
+              <div class="stripe-red"></div>
+            </div>
+            <div class="flex justify-between items-start">
+              <span class="text-xs font-bold tracking-wider opacity-85">WATER SELECT</span>
+              <div class="card-chip"></div>
+            </div>
+            <div class="text-right">
+              <span class="text-sm font-semibold opacity-75">Crédito</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-lg font-bold text-zinc-100">Water Select</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              El siguiente paso para optimizar tus consumos cotidianos. Tasa preferencial y un programa activo del 3% de cashback en supermercados, farmacias y estaciones de combustible.
+            </p>
+          </div>
+        </div>
+        <div class="pt-6 border-t border-zinc-800/60 mt-6 flex justify-between items-center text-xs">
+          <span class="text-zinc-500">Cashback: 3%</span>
+          <span class="text-sky-400 font-semibold group-hover:underline">Tasa Preferencial</span>
+        </div>
+      </div>
+
+      <!-- Water Black Elite -->
+      <div class="bg-zinc-900 border border-zinc-800/80 rounded-xl p-6 flex flex-col justify-between hover:border-sky-500/30 transition-all duration-300 group">
+        <div class="space-y-6">
+          <div class="card-aura-base card-aura-elite shadow-sm">
+            <!-- Esquina Transversal Tricolor -->
+            <div class="card-tricolor-stripe">
+              <div class="stripe-blue"></div>
+              <div class="stripe-white"></div>
+              <div class="stripe-red"></div>
+            </div>
+            <div class="flex justify-between items-start">
+              <span class="text-xs font-bold tracking-wider opacity-85 text-sky-400 font-bold">WATER BLACK ELITE</span>
+              <div class="card-chip"></div>
+            </div>
+            <div class="text-right">
+              <span class="text-sm font-semibold text-sky-400">Crédito</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-lg font-bold text-zinc-100 flex items-center gap-2">
+              Water Black Elite
+              <span class="px-2 py-0.5 rounded bg-sky-500/10 border border-sky-500/20 text-[10px] text-sky-400 font-bold">TOP</span>
+            </h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              El pináculo de nuestra oferta financiera. Límites elevados, acceso ilimitado a salones VIP en aeropuertos, servicio de concierge 24/7 y cobertura de seguro de viajes internacional.
+            </p>
+          </div>
+        </div>
+        <div class="pt-6 border-t border-zinc-800/60 mt-6 flex justify-between items-center text-xs">
+          <span class="text-zinc-500">Concierge: 24/7</span>
+          <span class="text-sky-400 font-semibold group-hover:underline">Banca Privada</span>
+        </div>
+      </div>
+
+      <!-- Water Ahorro -->
+      <div class="bg-zinc-900 border border-zinc-800/80 rounded-xl p-6 flex flex-col justify-between hover:border-sky-500/20 transition-all duration-300 group">
+        <div class="space-y-6">
+          <div class="card-aura-base card-aura-ahorro shadow-sm">
+            <!-- Esquina Transversal Tricolor -->
+            <div class="card-tricolor-stripe">
+              <div class="stripe-blue"></div>
+              <div class="stripe-white"></div>
+              <div class="stripe-red"></div>
+            </div>
+            <div class="flex justify-between items-start">
+              <span class="text-xs font-bold tracking-wider opacity-85">WATER AHORRO</span>
+              <div class="card-chip"></div>
+            </div>
+            <div class="text-right">
+              <span class="text-sm font-semibold opacity-75">Débito</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-lg font-bold text-zinc-100">Water Ahorro</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Vinculada directamente a tu cuenta de ahorros estándar. Exenta de cargos por manejo de cuenta y con acceso a nuestra herramienta digital de metas de ahorro automatizadas.
+            </p>
+          </div>
+        </div>
+        <div class="pt-6 border-t border-zinc-800/60 mt-6 flex justify-between items-center text-xs">
+          <span class="text-zinc-500">Manejo: RD$ 0</span>
+          <span class="text-sky-400 font-semibold group-hover:underline">Metas de Ahorro</span>
+        </div>
+      </div>
+
+      <!-- Water Business Pro -->
+      <div class="bg-zinc-900 border border-zinc-800/80 rounded-xl p-6 flex flex-col justify-between hover:border-sky-500/20 transition-all duration-300 group">
+        <div class="space-y-6">
+          <div class="card-aura-base card-aura-business shadow-sm">
+            <!-- Esquina Transversal Tricolor -->
+            <div class="card-tricolor-stripe">
+              <div class="stripe-blue"></div>
+              <div class="stripe-white"></div>
+              <div class="stripe-red"></div>
+            </div>
+            <div class="flex justify-between items-start">
+              <span class="text-xs font-bold tracking-wider opacity-85">WATER BUSINESS PRO</span>
+              <div class="card-chip"></div>
+            </div>
+            <div class="text-right">
+              <span class="text-sm font-semibold opacity-75">Débito</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-lg font-bold text-zinc-100">Water Business Pro</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Diseñada específicamente para administrar fondos empresariales. Límites transaccionales extendidos, retiros sin cargo y categorización digital de gastos corporativos.
+            </p>
+          </div>
+        </div>
+        <div class="pt-6 border-t border-zinc-800/60 mt-6 flex justify-between items-center text-xs">
+          <span class="text-zinc-500">Límites: Extendidos</span>
+          <span class="text-sky-400 font-semibold group-hover:underline">Uso Corporativo</span>
+        </div>
+      </div>
+
+      <!-- Water Pet-Friendly -->
+      <div class="bg-zinc-900 border border-zinc-800/80 rounded-xl p-6 flex flex-col justify-between hover:border-sky-500/20 transition-all duration-300 group">
+        <div class="space-y-6">
+          <div class="card-aura-base card-aura-pet shadow-sm">
+            <!-- Esquina Transversal Tricolor -->
+            <div class="card-tricolor-stripe">
+              <div class="stripe-blue"></div>
+              <div class="stripe-white"></div>
+              <div class="stripe-red"></div>
+            </div>
+            <div class="flex justify-between items-start">
+              <span class="text-xs font-bold tracking-wider opacity-85 text-sky-400 font-bold">WATER PET-FRIENDLY</span>
+              <div class="card-chip"></div>
+            </div>
+            <div class="text-right">
+              <span class="text-sm font-semibold text-sky-400">Débito</span>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-lg font-bold text-zinc-100 flex items-center gap-2">
+              Water Pet-Friendly
+              <span class="px-2 py-0.5 rounded bg-sky-500/10 border border-sky-500/20 text-[10px] text-sky-400 font-bold">ÚNICA</span>
+            </h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Protección para tus perros y gatos. Incluye seguro veterinario de emergencias médicas, 15% de descuento en tiendas y clínicas veterinarias y donación de compras a refugios locales.
+            </p>
+          </div>
+        </div>
+        <div class="pt-6 border-t border-zinc-800/60 mt-6 flex justify-between items-center text-xs">
+          <span class="text-zinc-500">Descuentos: 15%</span>
+          <span class="text-sky-400 font-semibold group-hover:underline">Seguro de Mascotas</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Sección de Seguros Integrados -->
+  <section id="prestamos-seguros" class="py-20 bg-zinc-900 border-t border-b border-zinc-900 px-6 reveal-on-scroll">
+    <div class="max-w-7xl mx-auto w-full space-y-16">
+      <div class="text-center space-y-4 max-w-2xl mx-auto">
+        <h2 class="text-3xl font-bold tracking-tight text-zinc-100">Soluciones de Protección</h2>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Coberturas integrales configurables directamente desde tu banca digital. Protege lo que más importa con cotizaciones transparentes e inmediatas.
+        </p>
+      </div>
+
+      <!-- Grid de 4 Seguros -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Seguro de Vida -->
+        <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-6 space-y-4">
+          <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+          </div>
+          <h3 class="text-lg font-bold text-zinc-100">Seguro de Vida</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Respaldo y protección familiar con cobertura global ante cualquier imprevisto de salud.
+          </p>
+        </div>
+
+        <!-- Seguro de Vehículos -->
+        <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-6 space-y-4">
+          <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+          </div>
+          <h3 class="text-lg font-bold text-zinc-100">Seguro de Vehículos</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Asistencia vial prémium 24/7 y cobertura de daños propios con talleres autorizados.
+          </p>
+        </div>
+
+        <!-- Seguro de Hogar -->
+        <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-6 space-y-4">
+          <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          </div>
+          <h3 class="text-lg font-bold text-zinc-100">Seguro de Hogar</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Protección integral contra siniestros, incendios, robos e incidentes domésticos.
+          </p>
+        </div>
+
+        <!-- Seguro de Mascotas -->
+        <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-6 space-y-4">
+          <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <h3 class="text-lg font-bold text-zinc-100">Seguro de Mascotas</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Cobertura veterinaria completa para vacunas, consultas y cirugías de emergencia.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Ejemplos de Clientes y Cuentas -->
+  <section id="clientes" class="py-20 px-6 max-w-7xl mx-auto w-full border-t border-b border-zinc-900 space-y-16 scroll-mt-20 reveal-on-scroll">
+    <div class="text-center space-y-4 max-w-2xl mx-auto">
+      <h2 class="text-3xl font-bold tracking-tight text-zinc-100">Ejemplos de Clientes y Cuentas</h2>
+      <p class="text-zinc-400 text-sm leading-relaxed">
+        Conoce cómo diferentes perfiles de clientes gestionan sus finanzas personales, ingresos, gastos y ahorros con la ayuda de WaterBank. Haz clic en cualquiera de ellos para acceder de forma automática a su panel de control y ver sus cuentas.
+      </p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Profesora -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6 flex flex-col justify-between hover:border-sky-500/20 transition-all duration-300 hover-scale-premium">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 border border-emerald-500/20 font-bold">
+              👩‍🏫
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-zinc-100">Profesora</h3>
+              <p class="text-xs text-emerald-400">Excelente Manejo Financiero</p>
+            </div>
+          </div>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            La Profesora es quien guía a los estudiantes en su planificación. Ahorra metódicamente un 20% de sus ingresos escolares mediante transferencias automáticas y mantiene sus tarjetas de crédito pagadas a tiempo.
+          </p>
+        </div>
+        <div class="pt-6 border-t border-zinc-800/60 mt-6 flex flex-col gap-4">
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between"><span class="text-zinc-500">Ahorro Mensual:</span> <span class="text-emerald-400 font-semibold">20% Regular</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">Estado de Cuentas:</span> <span class="text-emerald-400 font-semibold">Buen Manejo 🟢</span></div>
+          </div>
+          <a href="/autologin/101001" class="w-full text-center py-2.5 rounded-lg btn-sky-minimal text-xs font-bold block transition-all shadow-md">
+            Simular Acceso y Ver Dashboard
+          </a>
+        </div>
+      </div>
+
+      <!-- Paul -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6 flex flex-col justify-between hover:border-sky-500/20 transition-all duration-300 hover-scale-premium">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-400 border border-rose-500/20 font-bold">
+              ⚡
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-zinc-100">Paul</h3>
+              <p class="text-xs text-rose-400">Mal Manejo Financiero</p>
+            </div>
+          </div>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Paul tiene hábitos de gasto desorganizados en el colegio. Mantiene su cuenta corriente sobregirada (balance negativo) por compras constantes de videojuegos y delivery nocturno, y su tarjeta de crédito está al 99% de capacidad.
+          </p>
+        </div>
+        <div class="pt-6 border-t border-zinc-800/60 mt-6 flex flex-col gap-4">
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between"><span class="text-zinc-500">Uso de Tarjeta:</span> <span class="text-rose-400 font-semibold">99% del Límite</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">Estado de Cuentas:</span> <span class="text-rose-400 font-semibold">Mal Manejo 🔴</span></div>
+          </div>
+          <a href="/autologin/202002" class="w-full text-center py-2.5 rounded-lg btn-sky-minimal text-xs font-bold block transition-all shadow-md">
+            Simular Acceso y Ver Dashboard
+          </a>
+        </div>
+      </div>
+
+      <!-- Deivid -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6 flex flex-col justify-between hover:border-sky-500/20 transition-all duration-300 hover-scale-premium">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20 font-bold">
+              💼
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-zinc-100">Deivid</h3>
+              <p class="text-xs text-sky-400">Manejo Comercial Pyme</p>
+            </div>
+          </div>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Deivid administra la Distribuidora Bello SRL. Utiliza cuentas comerciales mixtas de ahorro y corrientes para gestionar ingresos por ventas de mercancía, pagar a proveedores y cubrir nóminas y tributos de su negocio.
+          </p>
+        </div>
+        <div class="pt-6 border-t border-zinc-800/60 mt-6 flex flex-col gap-4">
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between"><span class="text-zinc-500">Flujo Comercial:</span> <span class="text-sky-400 font-semibold">Alto Volumen</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">Estado de Cuentas:</span> <span class="text-amber-400 font-semibold">Estable 🟡</span></div>
+          </div>
+          <a href="/autologin/303003" class="w-full text-center py-2.5 rounded-lg btn-sky-minimal text-xs font-bold block transition-all shadow-md">
+            Simular Acceso y Ver Dashboard
+          </a>
+        </div>
+      </div>
+
+      <!-- Kenly -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6 flex flex-col justify-between hover:border-sky-500/20 transition-all duration-300 hover-scale-premium">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 border border-emerald-500/20 font-bold">
+              🎓
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-zinc-100">Kenly</h3>
+              <p class="text-xs text-emerald-400">Ahorro y Presupuesto Escolar</p>
+            </div>
+          </div>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Kenly es un estudiante de bachillerato que gestiona su presupuesto de mesada con cuidado. Controla sus gastos escolares, evita el endeudamiento excesivo y mantiene su cuenta de ahorros en estado positivo y constante.
+          </p>
+        </div>
+        <div class="pt-6 border-t border-zinc-800/60 mt-6 flex flex-col gap-4">
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between"><span class="text-zinc-500">Manejo de Gastos:</span> <span class="text-emerald-400 font-semibold">Planificado</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">Estado de Cuentas:</span> <span class="text-emerald-400 font-semibold">Buen Manejo 🟢</span></div>
+          </div>
+          <a href="/autologin/404004" class="w-full text-center py-2.5 rounded-lg btn-sky-minimal text-xs font-bold block transition-all shadow-md">
+            Simular Acceso y Ver Dashboard
+          </a>
+        </div>
+      </div>
+
+      <!-- Winanyer -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6 flex flex-col justify-between hover:border-sky-500/20 transition-all duration-300 hover-scale-premium">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 border border-indigo-500/20 font-bold">
+              🐾
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-zinc-100">Winanyer</h3>
+              <p class="text-xs text-indigo-400">Gastos Escolares & Mascotas</p>
+            </div>
+          </div>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Winanyer usa su tarjeta de crédito Aura Start para comprar los materiales de su proyecto escolar de ciencias y de robótica. También cuenta con un plan de ahorro moderado y asiste a su mascota con coberturas veterinarias.
+          </p>
+        </div>
+        <div class="pt-6 border-t border-zinc-800/60 mt-6 flex flex-col gap-4">
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between"><span class="text-zinc-500">Proyectos Escolares:</span> <span class="text-indigo-400 font-semibold">Activo 🔬</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">Estado de Cuentas:</span> <span class="text-emerald-400 font-semibold">Estable 🟢</span></div>
+          </div>
+          <a href="/autologin/505005" class="w-full text-center py-2.5 rounded-lg btn-sky-minimal text-xs font-bold block transition-all shadow-md">
+            Simular Acceso y Ver Dashboard
+          </a>
+        </div>
+      </div>
+
+      <!-- Lia -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6 flex flex-col justify-between hover:border-sky-500/20 transition-all duration-300 hover-scale-premium">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 border border-amber-500/20 font-bold">
+              💻
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-zinc-100">Lia</h3>
+              <p class="text-xs text-amber-400">Metas de Ahorro para Laptop</p>
+            </div>
+          </div>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Lia ahorra sistemáticamente para adquirir una laptop de estudios. Utiliza su cuenta de ahorros escolares para depositar premios por excelencia académica y aportes de su familia, manteniendo un balance limpio.
+          </p>
+        </div>
+        <div class="pt-6 border-t border-zinc-800/60 mt-6 flex flex-col gap-4">
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between"><span class="text-zinc-500">Meta Laptop:</span> <span class="text-amber-400 font-semibold">En Camino 💻</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">Estado de Cuentas:</span> <span class="text-emerald-400 font-semibold">Excelente 🟢</span></div>
+          </div>
+          <a href="/autologin/606006" class="w-full text-center py-2.5 rounded-lg btn-sky-minimal text-xs font-bold block transition-all shadow-md">
+            Simular Acceso y Ver Dashboard
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Beneficios -->
+  <section id="beneficios" class="py-20 px-6 max-w-7xl mx-auto w-full border-b border-zinc-900 space-y-16 scroll-mt-20">
+    <div class="text-center space-y-4 max-w-2xl mx-auto">
+      <h2 class="text-3xl font-bold tracking-tight text-zinc-100">Beneficios Exclusivos</h2>
+      <p class="text-zinc-400 text-sm leading-relaxed">
+        Disfruta de las ventajas de operar con una banca que coloca tu comodidad, seguridad y metas en primer lugar.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Atención personalizada -->
+      <div class="bg-zinc-900/50 border border-zinc-800/60 rounded-xl p-6 space-y-3">
+        <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+        </div>
+        <h3 class="text-base font-bold text-zinc-100">Atención Personalizada</h3>
+        <p class="text-zinc-400 text-xs leading-relaxed">
+          Soporte personalizado y asesores ejecutivos dedicados para brindarte respuestas a tu medida cuando lo necesites.
+        </p>
+      </div>
+
+      <!-- Plataforma digital moderna -->
+      <div class="bg-zinc-900/50 border border-zinc-800/60 rounded-xl p-6 space-y-3">
+        <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+        </div>
+        <h3 class="text-base font-bold text-zinc-100">Plataforma Digital Moderna</h3>
+        <p class="text-zinc-400 text-xs leading-relaxed">
+          Monitorea balances, realiza transferencias y simula tus créditos al instante desde una interfaz fluida e intuitiva.
+        </p>
+      </div>
+
+      <!-- Seguridad avanzada -->
+      <div class="bg-zinc-900/50 border border-zinc-800/60 rounded-xl p-6 space-y-3">
+        <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+        </div>
+        <h3 class="text-base font-bold text-zinc-100">Seguridad Avanzada</h3>
+        <p class="text-zinc-400 text-xs leading-relaxed">
+          Tus datos e inversiones están respaldados bajo rigurosos protocolos de cifrado y teclado dinámico anti-keyloggers.
+        </p>
+      </div>
+
+      <!-- Préstamos con condiciones flexibles -->
+      <div class="bg-zinc-900/50 border border-zinc-800/60 rounded-xl p-6 space-y-3">
+        <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+        </div>
+        <h3 class="text-base font-bold text-zinc-100">Préstamos con Condiciones Flexibles</h3>
+        <p class="text-zinc-400 text-xs leading-relaxed">
+          Tú decides el número de cuotas y plazos en nuestro simulador en línea, adaptándose plenamente a tu capacidad de pago.
+        </p>
+      </div>
+
+      <!-- Seguros adaptados a las necesidades -->
+      <div class="bg-zinc-900/50 border border-zinc-800/60 rounded-xl p-6 space-y-3">
+        <div class="w-10 h-10 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+        </div>
+        <h3 class="text-base font-bold text-zinc-100">Seguros Adaptados</h3>
+        <p class="text-zinc-400 text-xs leading-relaxed">
+          Protecciones a la medida de tu estilo de vida. Elige tus coberturas específicas y mantén seguro lo que más importa.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Compromiso Pet-Friendly -->
+  <section id="pet-friendly" class="py-20 px-6 max-w-7xl mx-auto w-full border-b border-zinc-900 scroll-mt-20 reveal-on-scroll">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-8 relative overflow-hidden">
+      <!-- Glow background sutil -->
+      <div class="absolute -right-10 -bottom-10 w-80 h-80 bg-sky-500/5 blur-[100px] rounded-full pointer-events-none"></div>
+      
+      <div class="space-y-6 md:w-2/3 relative z-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-950 border border-zinc-800 text-xs font-semibold text-sky-400">
+          🐾 Compromiso Pet-Friendly
+        </div>
+        <h2 class="text-3xl font-bold tracking-tight text-zinc-100">Un Banco Amigable con las Mascotas</h2>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          En WaterBank entendemos el rol tan importante que juegan los animales de compañía en tu vida. Nos enorgullece ser una institución financiera pet-friendly que promueve iniciativas orientadas a beneficiar a nuestros clientes y a sus queridas mascotas.
+        </p>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Nuestras sucursales están acondicionadas para que nos visites junto a ellos. Además, a través de productos como nuestra exclusiva tarjeta de débito <strong>Water Pet-Friendly</strong>, incluimos un seguro veterinario de emergencias sin costo y aportamos un porcentaje de tus consumos directamente a fundaciones locales de protección animal.
+        </p>
+      </div>
+
+      <div class="md:w-1/3 w-full flex justify-center relative z-10">
+        <!-- Visual Card Pet-Friendly con Animación Flotante -->
+        <div class="card-aura-base card-aura-pet w-full max-w-[280px] shadow-2xl animate-float-card">
+          <!-- Esquina Transversal Tricolor -->
+          <div class="card-tricolor-stripe">
+            <div class="stripe-blue"></div>
+            <div class="stripe-white"></div>
+            <div class="stripe-red"></div>
+          </div>
+          <div class="flex justify-between items-start">
+            <span class="text-xs font-bold tracking-wider text-sky-400">WATER PET-FRIENDLY</span>
+            <div class="card-chip"></div>
+          </div>
+          <div class="text-right">
+            <span class="text-xs font-semibold text-sky-400">Débito Premium</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simulador de Préstamos Público -->
+  <section id="simulador-publico" class="py-20 px-6 max-w-7xl mx-auto w-full border-b border-zinc-900 scroll-mt-20 reveal-on-scroll">
+    <div class="text-center space-y-4 max-w-2xl mx-auto mb-12">
+      <h2 class="text-3xl font-bold tracking-tight text-zinc-100">Simulador de Préstamos</h2>
+      <p class="text-zinc-400 text-sm leading-relaxed">
+        Calcula las cuotas y visualiza la tabla de amortización de tu préstamo al instante sin necesidad de registrarte, con tasas de mercado reales y seguros configurables.
+      </p>
+    </div>
+
+    <!-- Simulator Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Inputs Column -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-6">
+        <h3 class="text-base font-bold text-zinc-200 border-b border-zinc-800 pb-3">Parámetros del Financiamiento</h3>
+        
+        <form id="publicSimForm" class="space-y-4">
+          <!-- Loan Amount -->
+          <div class="space-y-1">
+            <label for="pubMonto" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Monto del Préstamo (DOP)</label>
+            <input 
+              type="number" 
+              id="pubMonto" 
+              min="10000" 
+              max="5000000"
+              step="5000"
+              value="150000" 
+              required
+              class="w-full bg-zinc-950 border border-zinc-800 focus:border-sky-500/50 rounded-xl px-4 py-3 text-zinc-200 outline-none transition-all text-sm font-bold font-mono"
+            >
+            <span class="text-[10px] text-zinc-500 block">Min: DOP 10,000 | Máx: DOP 5,000,000</span>
+          </div>
+
+          <!-- Financing Type -->
+          <div class="space-y-1">
+            <label for="pubTipo" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Tipo de Préstamo y Tasa</label>
+            <select 
+              id="pubTipo" 
+              class="w-full bg-zinc-950 border border-zinc-800 focus:border-sky-500/50 rounded-xl px-4 py-3 text-zinc-200 outline-none transition-all text-sm font-semibold cursor-pointer"
+            >
+              <option value="Personal" data-tasa="14.5">Personal (Tasa: 14.5% Anual)</option>
+              <option value="Hipotecario" data-tasa="9.5">Hipotecario (Tasa: 9.5% Anual)</option>
+              <option value="Vehiculo" data-tasa="11.9">Vehículo (Tasa: 11.9% Anual)</option>
+            </select>
+          </div>
+
+          <!-- Term -->
+          <div class="space-y-1">
+            <label for="pubPlazo" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Plazo de Pago</label>
+            <select 
+              id="pubPlazo" 
+              class="w-full bg-zinc-950 border border-zinc-800 focus:border-sky-500/50 rounded-xl px-4 py-3 text-zinc-200 outline-none transition-all text-sm font-semibold cursor-pointer"
+            >
+              <option value="12">12 Meses (1 año)</option>
+              <option value="24" selected>24 Meses (2 años)</option>
+              <option value="36">36 Meses (3 años)</option>
+              <option value="48">48 Meses (4 años)</option>
+              <option value="60">60 Meses (5 años)</option>
+            </select>
+          </div>
+
+          <!-- Insurances -->
+          <div class="space-y-3 pt-2">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Seguros Opcionales</span>
+            
+            <label class="flex items-start gap-3 cursor-pointer group text-xs text-zinc-400 select-none">
+              <input type="checkbox" id="pubCheckVida" class="mt-0.5 accent-sky-500 rounded border-zinc-800 bg-zinc-950 focus:ring-0">
+              <span class="group-hover:text-zinc-200 transition-colors">
+                <strong>Seguro de Vida</strong><br>
+                <span class="text-zinc-500 text-[10px]">+0.1% mensual del préstamo</span>
+              </span>
+            </label>
+
+            <label class="flex items-start gap-3 cursor-pointer group text-xs text-zinc-400 select-none">
+              <input type="checkbox" id="pubCheckBien" class="mt-0.5 accent-sky-500 rounded border-zinc-800 bg-zinc-950 focus:ring-0">
+              <span class="group-hover:text-zinc-200 transition-colors">
+                <strong id="pubBienLabel">Seguro de Bienes Generales</strong><br>
+                <span class="text-zinc-500 text-[10px]">+DOP 1,500/mes fijo</span>
+              </span>
+            </label>
+
+            <label class="flex items-start gap-3 cursor-pointer group text-xs text-zinc-400 select-none">
+              <input type="checkbox" id="pubCheckMascotas" class="mt-0.5 accent-sky-500 rounded border-zinc-800 bg-zinc-950 focus:ring-0">
+              <span class="group-hover:text-zinc-200 transition-colors">
+                <strong>Seguro de Mascotas</strong><br>
+                <span class="text-zinc-500 text-[10px]">+DOP 500/mes fijo</span>
+              </span>
+            </label>
+          </div>
+
+          <button type="button" id="btnCalcularPublico" class="w-full py-3.5 rounded-xl btn-sky-minimal text-sm font-bold shadow-md transition-all mt-4">
+            Calcular Amortización
+          </button>
+        </form>
+      </div>
+
+      <!-- Results Column -->
+      <div class="lg:col-span-2 space-y-6 flex flex-col">
+        
+        <!-- Summary Cards -->
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+          <h3 class="text-base font-bold text-zinc-200 border-b border-zinc-800 pb-3 mb-4">Resumen del Crédito</h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div class="space-y-1">
+              <div class="text-[10px] text-zinc-500 font-semibold uppercase tracking-wider">Cuota Base</div>
+              <div class="text-md font-bold font-mono text-zinc-200" id="pubResCuotaBase">DOP 0.00</div>
+            </div>
+            <div class="space-y-1">
+              <div class="text-[10px] text-zinc-500 font-semibold uppercase tracking-wider">Cuota Seguros</div>
+              <div class="text-md font-bold font-mono text-zinc-200" id="pubResCuotaSeguro">DOP 0.00</div>
+            </div>
+            <div class="space-y-1">
+              <div class="text-[10px] text-zinc-500 font-semibold uppercase tracking-wider">Cuota Total</div>
+              <div class="text-md font-bold font-mono text-sky-400" id="pubResCuotaTotal">DOP 0.00</div>
+            </div>
+            <div class="space-y-1">
+              <div class="text-[10px] text-zinc-500 font-semibold uppercase tracking-wider">Total a Pagar</div>
+              <div class="text-md font-bold font-mono text-zinc-200" id="pubResTotalFinanciamiento">DOP 0.00</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl flex-grow overflow-hidden flex flex-col max-h-[400px]">
+          <div class="p-4 border-b border-zinc-800 flex justify-between items-center bg-zinc-900">
+            <h3 class="text-sm font-bold text-zinc-200">Tabla de Amortización Francesa (Pública)</h3>
+            <span class="text-xs text-zinc-500">Abonos mensuales fijos</span>
+          </div>
+
+          <div class="overflow-y-auto flex-grow scrollbar-thin">
+            <table class="w-full text-left border-collapse">
+              <thead class="sticky top-0 bg-zinc-900 text-zinc-500 text-[10px] font-semibold uppercase tracking-wider border-b border-zinc-800 z-10">
+                <tr>
+                  <th class="py-3 px-4 text-center">N°</th>
+                  <th class="py-3 px-4 text-right">Cuota Base</th>
+                  <th class="py-3 px-4 text-right">Interés</th>
+                  <th class="py-3 px-4 text-right">Abono Capital</th>
+                  <th class="py-3 px-4 text-right">Seguro</th>
+                  <th class="py-3 px-4 text-right">Cuota Total</th>
+                  <th class="py-3 px-4 text-right">Balance</th>
+                </tr>
+              </thead>
+              <tbody id="pubTblBody" class="divide-y divide-zinc-800/60 text-xs font-semibold font-mono text-zinc-300">
+                <tr>
+                  <td colspan="7" class="py-8 text-center text-zinc-500">
+                    Ingresa los parámetros y calcula para visualizar la tabla.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="py-20 px-6 max-w-7xl mx-auto w-full scroll-mt-20 reveal-on-scroll">
+    <div class="text-center space-y-4 max-w-2xl mx-auto mb-16">
+      <h2 class="text-3xl font-bold tracking-tight text-zinc-100">Contacto</h2>
+      <p class="text-zinc-400 text-sm leading-relaxed">
+        Ponte en contacto con nuestro equipo de servicio al cliente para resolver dudas o solicitar información ejecutiva.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <!-- Contact Info -->
+      <div class="space-y-8">
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-zinc-100">Atención al Cliente</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Estamos disponibles a través de múltiples canales oficiales para brindarte respuestas inmediatas y asesoría financiera.
+          </p>
+        </div>
+
+        <div class="space-y-4 text-sm">
+          <!-- Phone -->
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-sky-400 flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+            </div>
+            <div>
+              <p class="text-zinc-500 text-xs">Teléfono</p>
+              <p class="text-zinc-200 font-semibold">+1 (809) 555-0192</p>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-sky-400 flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            </div>
+            <div>
+              <p class="text-zinc-500 text-xs">Email</p>
+              <p class="text-zinc-200 font-semibold">soporte@waterbank.com.do</p>
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-sky-400 flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            </div>
+            <div>
+              <p class="text-zinc-500 text-xs">Dirección Principal</p>
+              <p class="text-zinc-200 font-semibold">Av. Winston Churchill Esq. Andrés Julio Aybar, Santo Domingo, D.N.</p>
+            </div>
+          </div>
+
+          <!-- Hours -->
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-sky-400 flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <div>
+              <p class="text-zinc-500 text-xs">Horario de Sucursales</p>
+              <p class="text-zinc-200 font-semibold">Lunes - Viernes: 8:30 AM - 5:00 PM | Sábados: 9:00 AM - 1:00 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 shadow-xl space-y-6">
+        <h3 class="text-lg font-bold text-zinc-100">Envíanos un mensaje</h3>
+        
+        <form id="contactForm" class="space-y-4">
+          <div class="space-y-1">
+            <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Nombre Completo</label>
+            <input 
+              type="text" 
+              name="name" 
+              id="name" 
+              placeholder="Ej. Laura Rodríguez" 
+              required
+              class="w-full bg-zinc-950 border border-zinc-800 focus:border-sky-500/50 rounded-xl px-4 py-3 text-zinc-100 placeholder-zinc-700 outline-none transition-all text-sm"
+            >
+          </div>
+
+          <div class="space-y-1">
+            <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Correo Electrónico</label>
+            <input 
+              type="email" 
+              name="email" 
+              id="email" 
+              placeholder="Ej. laura@correo.com" 
+              required
+              class="w-full bg-zinc-950 border border-zinc-800 focus:border-sky-500/50 rounded-xl px-4 py-3 text-zinc-100 placeholder-zinc-700 outline-none transition-all text-sm"
+            >
+          </div>
+
+          <div class="space-y-1">
+            <label for="subject" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Asunto</label>
+            <input 
+              type="text" 
+              name="subject" 
+              id="subject" 
+              placeholder="Ej. Consulta sobre préstamos" 
+              required
+              class="w-full bg-zinc-950 border border-zinc-800 focus:border-sky-500/50 rounded-xl px-4 py-3 text-zinc-100 placeholder-zinc-700 outline-none transition-all text-sm"
+            >
+          </div>
+
+          <div class="space-y-1">
+            <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Mensaje</label>
+            <textarea 
+              name="message" 
+              id="message" 
+              rows="4"
+              placeholder="Escribe tu mensaje aquí..." 
+              required
+              class="w-full bg-zinc-950 border border-zinc-800 focus:border-sky-500/50 rounded-xl px-4 py-3 text-zinc-100 placeholder-zinc-700 outline-none transition-all text-sm resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Alert Container -->
+          <div id="contactAlert" class="hidden text-sm px-4 py-3 rounded-xl flex items-center gap-2"></div>
+
+          <button type="submit" id="submitBtn" class="w-full py-3.5 rounded-xl btn-sky-minimal text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2">
+            <span>Enviar Mensaje</span>
+            <svg class="w-4 h-4 animate-bounce-right" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lógica JS para el Simulador Público, Envío del Form y Scroll Reveals -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Lógica del Simulador Público
+      const inputMonto = document.getElementById('pubMonto');
+      const selectTipo = document.getElementById('pubTipo');
+      const selectPlazo = document.getElementById('pubPlazo');
+      const checkVida = document.getElementById('pubCheckVida');
+      const checkBien = document.getElementById('pubCheckBien');
+      const checkMascotas = document.getElementById('pubCheckMascotas');
+      
+      const labelBien = document.getElementById('pubBienLabel');
+      
+      const resCuotaBase = document.getElementById('pubResCuotaBase');
+      const resCuotaSeguro = document.getElementById('pubResCuotaSeguro');
+      const resCuotaTotal = document.getElementById('pubResCuotaTotal');
+      const resTotalFin = document.getElementById('pubResTotalFinanciamiento');
+      const tblBody = document.getElementById('pubTblBody');
+      
+      const btnCalcular = document.getElementById('btnCalcularPublico');
+
+      // Actualizar label de seguro según el tipo de préstamo
+      selectTipo.addEventListener('change', () => {
+        const val = selectTipo.value;
+        if (val === 'Hipotecario') {
+          labelBien.innerText = 'Seguro de Hogar';
+        } else if (val === 'Vehiculo') {
+          labelBien.innerText = 'Seguro de Vehículo';
+        } else {
+          labelBien.innerText = 'Seguro de Bienes Generales';
+        }
+      });
+
+      function formatDOP(val) {
+        return 'DOP ' + val.toLocaleString('es-DO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function calcularAmortizacionPublica() {
+        const P = parseFloat(inputMonto.value);
+        if (isNaN(P) || P <= 0) {
+          alert('Por favor introduce un monto de préstamo válido.');
+          return;
+        }
+
+        const option = selectTipo.options[selectTipo.selectedIndex];
+        const tasaAnual = parseFloat(option.getAttribute('data-tasa'));
+        const r = (tasaAnual / 12) / 100;
+        const n = parseInt(selectPlazo.value);
+
+        let cuotaBase = 0;
+        if (r > 0) {
+          cuotaBase = P * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+        } else {
+          cuotaBase = P / n;
+        }
+
+        let costoVida = checkVida.checked ? (P * 0.001) : 0;
+        let costoBien = checkBien.checked ? 1500 : 0;
+        let costoMascotas = checkMascotas.checked ? 500 : 0;
+        let cuotaSeguros = costoVida + costoBien + costoMascotas;
+        let cuotaTotal = cuotaBase + cuotaSeguros;
+
+        tblBody.innerHTML = '';
+        let balance = P;
+        let totalFinanciamiento = 0;
+
+        for (let i = 1; i <= n; i++) {
+          const interes = balance * r;
+          const abonoCapital = cuotaBase - interes;
+          balance -= abonoCapital;
+          
+          if (balance < 0.01) balance = 0;
+
+          const row = document.createElement('tr');
+          row.className = "hover:bg-zinc-950/20 transition-colors border-b border-zinc-800/20";
+          row.innerHTML = `
+            <td class="py-3 px-4 text-center text-zinc-500">${i}</td>
+            <td class="py-3 px-4 text-right">${formatDOP(cuotaBase)}</td>
+            <td class="py-3 px-4 text-right text-zinc-400">${formatDOP(interes)}</td>
+            <td class="py-3 px-4 text-right text-zinc-400">${formatDOP(abonoCapital)}</td>
+            <td class="py-3 px-4 text-right text-zinc-500">${formatDOP(cuotaSeguros)}</td>
+            <td class="py-3 px-4 text-right text-sky-400">${formatDOP(cuotaTotal)}</td>
+            <td class="py-3 px-4 text-right text-zinc-400">${formatDOP(balance)}</td>
+          `;
+          tblBody.appendChild(row);
+          totalFinanciamiento += cuotaTotal;
+        }
+
+        resCuotaBase.innerText = formatDOP(cuotaBase);
+        resCuotaSeguro.innerText = formatDOP(cuotaSeguros);
+        resCuotaTotal.innerText = formatDOP(cuotaTotal);
+        resTotalFin.innerText = formatDOP(totalFinanciamiento);
+      }
+
+      if (btnCalcular) {
+        btnCalcular.addEventListener('click', calcularAmortizacionPublica);
+        calcularAmortizacionPublica(); // Calcular inicial por defecto
+      }
+
+      // 2. Lógica del Formulario de Contacto
+      const form = document.getElementById('contactForm');
+      const alertContainer = document.getElementById('contactAlert');
+      const submitBtn = document.getElementById('submitBtn');
+
+      if (form && alertContainer) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          
+          alertContainer.classList.add('hidden');
+          alertContainer.innerHTML = '';
+          
+          const name = document.getElementById('name').value.trim();
+          
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = `
+            <svg class="animate-spin h-5 w-5 text-zinc-950 inline-block mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span>Enviando mensaje...</span>
+          `;
+
+          setTimeout(() => {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `
+              <span>Enviar Mensaje</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            `;
+
+            alertContainer.className = "bg-emerald-950/20 border border-emerald-900/40 text-emerald-400 text-sm px-4 py-3 rounded-xl flex items-center gap-2";
+            alertContainer.innerHTML = `
+              <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              <span>¡Gracias, ${name}! Tu mensaje ha sido recibido. Nos comunicaremos contigo a la brevedad.</span>
+            `;
+            alertContainer.classList.remove('hidden');
+            form.reset();
+          }, 1200);
+        });
+      }
+
+      // 3. Motor de Animaciones de Entrada (Scroll Reveal)
+      const elementsToReveal = document.querySelectorAll('.reveal-on-scroll');
+      
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target); // Dejar de observar después de animar una vez
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px' // Se activa ligeramente antes de entrar por completo
+      });
+
+      elementsToReveal.forEach(el => revealObserver.observe(el));
+    });
+  </script>
+
+  <!-- Footer Include -->
+  <%- include('partials/footer') %>
+
+</body>
+</html>

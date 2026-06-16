@@ -1,0 +1,377 @@
+{
+  "clientes": [
+    {
+      "idClient": "101001",
+      "pin": "1111",
+      "nombre": "Profesora",
+      "empresa": "",
+      "cuentas": [
+        {
+          "numeroCuenta": "1002003001",
+          "tipo": "Ahorros Escolares",
+          "saldo": 245000,
+          "moneda": "DOP"
+        }
+      ],
+      "tarjetas": [
+        {
+          "numeroTarjeta": "4111222233334582",
+          "tipo": "Aura Ahorro",
+          "limite": 0,
+          "disponible": 0,
+          "balanceAlCorte": 0,
+          "puntos": 280
+        }
+      ],
+      "transacciones": [
+        {
+          "id": "DEP-773821",
+          "fecha": "2026-06-15T09:00:00.000Z",
+          "descripcion": "Depósito mensual de nómina (Ministerio de Educación)",
+          "monto": 85000,
+          "tipo": "Credito",
+          "estado": "Completado"
+        },
+        {
+          "id": "TX-998273",
+          "fecha": "2026-06-14T18:30:00.000Z",
+          "descripcion": "Transferencia recibida (Clases particulares de matemáticas)",
+          "monto": 12000,
+          "tipo": "Credito",
+          "estado": "Completado"
+        },
+        {
+          "id": "TX-100492",
+          "fecha": "2026-06-10T14:20:00.000Z",
+          "descripcion": "Ahorro mensual programado (Transferencia automática)",
+          "monto": -17000,
+          "tipo": "Debito",
+          "estado": "Completado"
+        },
+        {
+          "id": "TX-100293",
+          "fecha": "2026-06-05T10:15:00.000Z",
+          "descripcion": "Supermercado Nacional (Compra familiar quincenal)",
+          "monto": -9500,
+          "tipo": "Debito",
+          "estado": "Completado"
+        },
+        {
+          "id": "TX-100210",
+          "fecha": "2026-06-02T08:00:00.000Z",
+          "descripcion": "Pago de servicios públicos (Energía eléctrica e Internet)",
+          "monto": -4200,
+          "tipo": "Debito",
+          "estado": "Completado"
+        }
+      ],
+      "seguros": [
+        "Seguro de Vida"
+      ]
+    },
+    {
+      "idClient": "202002",
+      "pin": "2222",
+      "nombre": "Paul",
+      "empresa": "",
+      "cuentas": [
+        {
+          "numeroCuenta": "1002003002",
+          "tipo": "Ahorros Estándar",
+          "saldo": -5400,
+          "moneda": "DOP"
+        }
+      ],
+      "tarjetas": [
+        {
+          "numeroTarjeta": "5412750099002222",
+          "tipo": "Aura Select",
+          "limite": 50000,
+          "disponible": 200,
+          "balanceAlCorte": 49800,
+          "puntos": 15
+        }
+      ],
+      "transacciones": [
+        {
+          "id": "TX-300182",
+          "fecha": "2026-06-15T22:15:00.000Z",
+          "descripcion": "Compra de videojuegos en línea (Steam / Epic Games Store)",
+          "monto": -3500,
+          "tipo": "Debito",
+          "estado": "Completado"
+        },
+        {
+          "id": "TX-300110",
+          "fecha": "2026-06-14T23:30:00.000Z",
+          "descripcion": "Salidas y delivery nocturno (Rappi / PedidosYa)",
+          "monto": -4800,
+          "tipo": "Debito",
+          "estado": "Completado"
+        },
+        {
+          "id": "TX-300095",
+          "fecha": "2026-06-12T12:00:00.000Z",
+          "descripcion": "Cargo por mora y atraso (Tarjeta de Crédito Aura Select)",
+          "monto": -1200,
+          "tipo": "Debito",
+          "estado": "Completado"
+        },
+        {
+          "id": "TX-300080",
+          "fecha": "2026-06-11T10:00:00.000Z",
+          "descripcion": "Cargo por saldo insuficiente / Comisión por sobregiro",
+          "monto": -500,
+          "tipo": "Debito",
+          "estado": "Completado"
+        },
+        {
+          "id": "TX-300075",
+          "fecha": "2026-06-10T19:30:00.000Z",
+          "descripcion": "Retiro en cajero automático (Fondo límite de cuenta)",
+          "monto": -2000,
+          "tipo": "Debito",
+          "estado": "Completado"
+        },
+        {
+          "id": "TX-300050",
+          "fecha": "2026-06-08T15:00:00.000Z",
+          "descripcion": "Pago mínimo a tarjeta (Solo cubre intereses y comisiones)",
+          "monto": -2500,
+          "tipo": "Debito",
+          "estado": "Completado"
+        },
+        {
+          "id": "TX-300010",
+          "fecha": "2026-06-05T16:40:00.000Z",
+          "descripcion": "Compra impulsiva de calzado deportivo (Cuotas no de colegio)",
+          "monto": -15000,
+          "tipo": "Debito",
+          "estado": "Completado"
+        }
+      ],
+      "seguros": []
+    },
+    {
+      "idClient": "303003",
+      "pin": "3333",
+      "nombre": "Deivid",
+      "empresa": "Distribuidora Bello SRL",
+      "cuentas": [
+        {
+          "numeroCuenta": "1002003003",
+          "tipo": "Corriente Business Pro",
+          "saldo": 480000,
+          "moneda": "DOP"
+        },
+        {
+          "numeroCuenta": "1002003004",
+          "tipo": "Ahorros Estándar",
+          "saldo": 180000,
+          "moneda": "DOP"
+        }
+      ],
+      "tarjetas": [
+        {
+          "numeroTarjeta": "4111222233339999",
+          "tipo": "Aura Business Pro",
+          "limite": 200000,
+          "disponible": 150000,
+          "balanceAlCorte": 50000,
+          "puntos": 670
+        }
+      ],
+      "transacciones": [
+        {
+          "id": "DEP-992831",
+          "fecha": "2026-06-15T10:30:00.000Z",
+          "descripcion": "Depósito por ventas del canal de distribución mayorista",
+          "monto": 350000,
+          "tipo": "Credito",
+          "estado": "Completado"
+        },
+        {
+          "id": "TX-883921",
+          "fecha": "2026-06-14T14:00:00.000Z",
+          "descripcion": "Transferencia ACH a proveedor de insumos (Plásticos del Caribe)",
+          "monto": -180000,
+          "tipo": "Debito",
+          "estado": "Completado"
+        },
+        {
+          "id": "TX-883812",
+          "fecha": "2026-06-12T16:00:00.000Z",
+          "descripcion": "Pago de impuestos mensuales del negocio (DGII IT-1)",
+          "monto": -45000,
+          "tipo": "Debito",
+          "estado": "Completado"
+        },
+        {
+          "id": "TX-883710",
+          "fecha": "2026-06-10T12:00:00.000Z",
+          "descripcion": "Retiro corporativo en sucursal para reposición de caja chica",
+          "monto": -10000,
+          "tipo": "Debito",
+          "estado": "Completado"
+        },
+        {
+          "id": "TX-883600",
+          "fecha": "2026-06-08T18:00:00.000Z",
+          "descripcion": "Pago de nómina quincenal de personal operativo de tienda",
+          "monto": -80000,
+          "tipo": "Debito",
+          "estado": "Completado"
+        }
+      ],
+      "seguros": [
+        "Seguro de Vehículos",
+        "Seguro de Hogar"
+      ]
+    },
+    {
+      "idClient": "404004",
+      "pin": "4444",
+      "nombre": "Kenly",
+      "empresa": "",
+      "cuentas": [
+        {
+          "numeroCuenta": "1002003005",
+          "tipo": "Ahorro Escolar",
+          "saldo": 45000,
+          "moneda": "DOP"
+        }
+      ],
+      "tarjetas": [
+        {
+          "numeroTarjeta": "4111222233338888",
+          "tipo": "Aura Start",
+          "limite": 10000,
+          "disponible": 8800,
+          "balanceAlCorte": 1200,
+          "puntos": 80
+        }
+      ],
+      "transacciones": [
+        {
+          "id": "DEP-4001",
+          "fecha": "2026-06-14T15:00:00Z",
+          "descripcion": "Depósito de mesada de los padres",
+          "monto": 8000,
+          "tipo": "Credito",
+          "estado": "Completado"
+        },
+        {
+          "id": "TX-4002",
+          "fecha": "2026-06-10T12:00:00Z",
+          "descripcion": "Compra de libros de texto (Librería del Colegio)",
+          "monto": -3200,
+          "tipo": "Debito",
+          "estado": "Completado"
+        },
+        {
+          "id": "TX-4003",
+          "fecha": "2026-06-08T09:30:00Z",
+          "descripcion": "Cafetería del Colegio (Desayunos semanales)",
+          "monto": -1200,
+          "tipo": "Debito",
+          "estado": "Completado"
+        }
+      ],
+      "seguros": []
+    },
+    {
+      "idClient": "505005",
+      "pin": "5555",
+      "nombre": "Winanyer",
+      "empresa": "",
+      "cuentas": [
+        {
+          "numeroCuenta": "1002003006",
+          "tipo": "Ahorro Escolar",
+          "saldo": 12000,
+          "moneda": "DOP"
+        }
+      ],
+      "tarjetas": [
+        {
+          "numeroTarjeta": "4111222233335555",
+          "tipo": "Aura Start",
+          "limite": 15000,
+          "disponible": 6500,
+          "balanceAlCorte": 8500,
+          "puntos": 45
+        }
+      ],
+      "transacciones": [
+        {
+          "id": "DEP-5001",
+          "fecha": "2026-06-13T16:00:00Z",
+          "descripcion": "Transferencia recibida por tutorías de inglés",
+          "monto": 5000,
+          "tipo": "Credito",
+          "estado": "Completado"
+        },
+        {
+          "id": "TX-5002",
+          "fecha": "2026-06-11T13:45:00Z",
+          "descripcion": "Compra de materiales para proyecto de ciencias",
+          "monto": -2800,
+          "tipo": "Debito",
+          "estado": "Completado"
+        },
+        {
+          "id": "TX-5003",
+          "fecha": "2026-06-07T11:00:00Z",
+          "descripcion": "Salida al cine con amigos del colegio",
+          "monto": -1800,
+          "tipo": "Debito",
+          "estado": "Completado"
+        }
+      ],
+      "seguros": []
+    },
+    {
+      "idClient": "606006",
+      "pin": "6666",
+      "nombre": "Lia",
+      "empresa": "",
+      "cuentas": [
+        {
+          "numeroCuenta": "1002003007",
+          "tipo": "Ahorro Escolar",
+          "saldo": 75000,
+          "moneda": "DOP"
+        }
+      ],
+      "tarjetas": [
+        {
+          "numeroTarjeta": "4111222233337777",
+          "tipo": "Aura Ahorro",
+          "limite": 0,
+          "disponible": 0,
+          "balanceAlCorte": 0,
+          "puntos": 125
+        }
+      ],
+      "transacciones": [
+        {
+          "id": "DEP-6001",
+          "fecha": "2026-06-12T10:00:00Z",
+          "descripcion": "Abono premio por excelencia académica",
+          "monto": 15000,
+          "tipo": "Credito",
+          "estado": "Completado"
+        },
+        {
+          "id": "DEP-6002",
+          "fecha": "2026-06-01T09:00:00Z",
+          "descripcion": "Ahorro mensual para compra de laptop de estudios",
+          "monto": 10000,
+          "tipo": "Credito",
+          "estado": "Completado"
+        }
+      ],
+      "seguros": []
+    }
+  ]
+}

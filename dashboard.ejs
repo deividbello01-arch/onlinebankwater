@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaterBank | Panel Ejecutivo</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-zinc-950 text-zinc-100 flex flex-col min-h-screen">
+
+  <!-- Header Include -->
+  <%- include('partials/header') %>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-7xl mx-auto px-6 py-10 w-full space-y-10">
+    
+    <!-- User Profile Header -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+      <div class="space-y-1">
+        <div class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Banca en Línea</div>
+        <h1 class="text-2xl font-bold text-zinc-100 flex items-center gap-2">
+          Hola, <%= cliente.nombre %>
+          <span class="px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-[10px] text-sky-400 font-bold uppercase tracking-wider">
+            <%= cliente.empresa ? 'Perfil Corporativo Pro' : 'Perfil Water VIP' %>
+          </span>
+        </h1>
+        <% if (cliente.empresa) { %>
+          <p class="text-xs text-zinc-400">Compañía vinculada: <span class="font-semibold text-zinc-300"><%= cliente.empresa %></span></p>
+        <% } %>
+      </div>
+      <div class="flex gap-3 w-full md:w-auto">
+        <a href="/transferencias" class="flex-1 md:flex-none px-5 py-2.5 rounded-lg btn-sky-minimal text-xs font-bold text-center shadow-sm">
+          Transferir Fondos
+        </a>
+        <a href="/simulador" class="flex-1 md:flex-none px-5 py-2.5 rounded-lg border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-zinc-100 text-xs font-semibold text-center transition-all">
+          Simular Préstamo y Seguros
+        </a>
+      </div>
+    </div>
+
+    <!-- Balances Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <% cliente.cuentas.forEach(cuenta => { %>
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-4 hover:border-zinc-800/80 transition-all">
+          <div class="flex justify-between items-center text-xs text-zinc-500 font-semibold uppercase tracking-wider">
+            <span><%= cuenta.tipo %></span>
+            <span class="font-mono"><%= cuenta.numeroCuenta %></span>
+          </div>
+          <div class="space-y-1">
+            <div class="text-3xl font-extrabold text-zinc-100 tracking-tight">
+              <%= cuenta.moneda %>$ <%= cuenta.saldo.toLocaleString('es-DO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
+            </div>
+            <p class="text-[11px] text-zinc-500">Saldo disponible al instante</p>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+
+    <!-- Lógica EJS de Salud Financiera y Gráficas -->
+    <% 
+      let healthScore = 95;
+      let healthLabel = "IMPECABLE";
+      let healthBadgeClass = "bg-emerald-500/10 border-emerald-500/20 text-emerald-400";
+      let healthDesc = "La Profesora demuestra una conducta ejemplar. Ahorros constantes del 20% de sus ingresos, pago completo y a tiempo de sus responsabilidades y sin recargos. Sigue así.";
+      let recommendations = [
+        "Considera diversificar tus ahorros abriendo un Certificado Financiero de alto rendimiento.",
+        "Tus metas de ahorro automáticas están funcionando a la perfección."
+      ];
+
+      if (cliente.idClient === '202002') {
+        healthScore = 24;
+        healthLabel = "CRÍTICO (Mal Manejo)";
+        healthBadgeClass = "bg-rose-500/10 border-rose-500/20 text-rose-400";
+        healthDesc = "Paul mantiene sus cuentas en alerta roja. Su única cuenta de ahorros está sobregirada (saldo negativo) por compras de videojuegos y delivery. La tarjeta de crédito está al 99% de capacidad y sólo realiza pagos mínimos, lo que acumula fuertes intereses.";
+        recommendations = [
+          "Detén de inmediato las compras no esenciales de entretenimiento y delivery.",
+          "Crea un plan de consolidación de deudas para pagar más del saldo mínimo de la tarjeta.",
+          "Cubre el balance negativo de tu cuenta corriente para evitar más comisiones por sobregiro."
+        ];
+      } else if (cliente.idClient === '303003') {
+        healthScore = 82;
+        healthLabel = "ESTABLE (Comercial)";
+        healthBadgeClass = "bg-amber-500/10 border-amber-500/20 text-amber-400";
+        healthDesc = "Deivid gestiona de manera estable el flujo comercial de su distribuidora. Tiene un flujo transaccional alto. Se recomienda optimizar el uso de los excedentes de caja.";
+        recommendations = [
+          "Transfiere excedentes de la cuenta corriente comercial a fondos de inversión a corto plazo.",
+          "Usa la tarjeta Business Pro para tus compras recurrentes y aprovecha el cashback corporativo."
+        ];
+      } else if (cliente.idClient === '404004') {
+        healthScore = 88;
+        healthLabel = "SALUDABLE";
+        healthBadgeClass = "bg-emerald-500/10 border-emerald-500/20 text-emerald-400";
+        healthDesc = "Kenly mantiene sus finanzas escolares bien equilibradas. Ahorra de forma constante una parte de su mesada, evita el endeudamiento excesivo y mantiene su cuenta de ahorro escolar en estado positivo.";
+        recommendations = [
+          "Sigue aportando periódicamente a tu cuenta de Ahorro Escolar.",
+          "Aprovecha los descuentos del programa escolar de WaterBank para ahorrar en comercios colegiales."
+        ];
+      } else if (cliente.idClient === '505005') {
+        healthScore = 76;
+        healthLabel = "ESTABLE (Proyectos)";
+        healthBadgeClass = "bg-indigo-500/10 border-indigo-500/20 text-indigo-400";
+        healthDesc = "Winanyer gestiona de forma adecuada sus gastos escolares de proyectos y los de su mascota. Su nivel de endeudamiento está bajo control y cuenta con un plan de ahorro moderado.";
+        recommendations = [
+          "Mantén un fondo de emergencias de al menos 3 meses de gastos en tu cuenta de Ahorros.",
+          "Tu tarjeta Aura Start te otorga beneficios; úsala de forma planificada para tus proyectos escolares."
+        ];
+      } else if (cliente.idClient === '606006') {
+        healthScore = 91;
+        healthLabel = "EXCELENTE (Ahorro)";
+        healthBadgeClass = "bg-emerald-500/10 border-emerald-500/20 text-emerald-400";
+        healthDesc = "Lia demuestra un excelente manejo de sus ahorros escolares para su laptop. Separa adecuadamente sus gastos de estudio, mantiene un saldo operativo robusto y optimiza su plan de ahorro mensual.";
+        recommendations = [
+          "Considera crear un certificado financiero con tus excedentes de ahorro escolar.",
+          "Aprovecha las metas de ahorro automatizadas para comprar tu laptop de estudios."
+        ];
+      }
+    %>
+
+    <!-- Health Score & Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Chart Column (2/3 width) -->
+      <div class="lg:col-span-2 bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-4">
+        <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
+          <h2 class="text-md font-bold text-zinc-200">Análisis y Gráficos Financieros</h2>
+          <span class="text-xs text-zinc-500 font-medium">Comportamiento en los últimos meses</span>
+        </div>
+        <div class="relative w-full h-[280px] flex items-center justify-center p-2">
+          <canvas id="financialChart" class="w-full h-full"></canvas>
+        </div>
+      </div>
+
+      <!-- Health Score Column (1/3 width) -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 flex flex-col justify-between">
+        <div class="space-y-4">
+          <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
+            <h2 class="text-md font-bold text-zinc-200">Salud Financiera</h2>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold <%= healthBadgeClass %>"><%= healthLabel %></span>
+          </div>
+
+          <!-- Score Dial / Visual -->
+          <div class="flex items-center gap-4 py-2">
+            <div class="relative flex items-center justify-center w-16 h-16 rounded-full border-4 <%= cliente.idClient === '202002' ? 'border-rose-500/30' : (cliente.idClient === '303003' ? 'border-amber-500/30' : 'border-emerald-500/30') %>">
+              <span class="text-lg font-extrabold text-zinc-100 font-mono"><%= healthScore %>%</span>
+              <div class="absolute inset-0 rounded-full border-4 border-t-sky-400 animate-spin-slow pointer-events-none"></div>
+            </div>
+            <div class="space-y-0.5">
+              <div class="text-xs text-zinc-400 font-semibold">Score de Confianza</div>
+              <div class="text-[10px] text-zinc-500"><%= healthScore >= 80 ? 'Nivel óptimo de crédito' : 'Alerta de riesgo financiero' %></div>
+            </div>
+          </div>
+
+          <p class="text-zinc-400 text-xs leading-relaxed">
+            <%= healthDesc %>
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-zinc-800/60 mt-4 space-y-2">
+          <h4 class="text-xs font-bold text-zinc-200 uppercase tracking-wider">Recomendaciones:</h4>
+          <ul class="text-[11px] text-zinc-400 space-y-1">
+            <% recommendations.forEach(rec => { %>
+              <li class="flex items-start gap-1.5">
+                <span class="text-sky-400 font-bold">•</span>
+                <span><%= rec %></span>
+              </li>
+            <% }) %>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cards and Insurance Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Cards Column (2/3 width) -->
+      <div class="lg:col-span-2 space-y-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold text-zinc-100">Mis Tarjetas Water</h2>
+          <span class="text-xs text-zinc-500 font-medium">Contratadas en el perfil</span>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <% if (cliente.tarjetas && cliente.tarjetas.length > 0) { %>
+            <% cliente.tarjetas.forEach((tarjeta, index) => { 
+              let cardClass = "card-aura-elite";
+              if (tarjeta.tipo.includes("Start")) cardClass = "card-aura-start";
+              else if (tarjeta.tipo.includes("Select")) cardClass = "card-aura-select";
+              else if (tarjeta.tipo.includes("Ahorro")) cardClass = "card-aura-ahorro";
+              else if (tarjeta.tipo.includes("Business")) cardClass = "card-aura-business";
+              else if (tarjeta.tipo.includes("Pet-Friendly")) cardClass = "card-aura-pet";
+            %>
+              <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-6 relative group transition-all" id="card-wrapper-<%= index %>">
+                <!-- Visual Card Base -->
+                <div class="card-aura-base <%= cardClass %> transition-all duration-300" id="card-body-<%= index %>">
+                  <!-- Esquina Transversal Tricolor -->
+                  <div class="card-tricolor-stripe">
+                    <div class="stripe-blue"></div>
+                    <div class="stripe-white"></div>
+                    <div class="stripe-red"></div>
+                  </div>
+                  <div class="flex justify-between items-start">
+                    <span class="text-xs font-bold tracking-widest"><%= tarjeta.tipo.toUpperCase() %></span>
+                    <div class="card-chip"></div>
+                  </div>
+                  <div>
+                    <div class="text-xs opacity-75 font-mono mb-1">
+                      <%= tarjeta.numeroTarjeta.replace(/(\d{4})/g, '$1 ').trim() %>
+                    </div>
+                    <div class="flex justify-between items-center text-[10px] opacity-75 font-mono">
+                      <span><%= cliente.nombre.toUpperCase() %></span>
+                      <span>12/30</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="flex gap-2 pt-2 text-xs">
+                  <button 
+                    type="button" 
+                    onclick="toggleFreeze(<%= index %>)"
+                    id="btn-freeze-<%= index %>"
+                    class="flex-1 py-2 rounded-lg border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700 transition-colors font-semibold text-center"
+                  >
+                    Congelar Tarjeta
+                  </button>
+                  <button 
+                    type="button" 
+                    onclick="showBenefits('<%= tarjeta.tipo %>', <%= tarjeta.limite %>)"
+                    class="px-3 py-2 rounded-lg border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700 transition-colors"
+                    title="Ver Beneficios"
+                  >
+                    💡 Beneficios
+                  </button>
+                </div>
+              </div>
+            <% }) %>
+          <% } else { %>
+            <div class="col-span-2 bg-zinc-900 border border-zinc-800 rounded-2xl p-8 text-center text-zinc-500">
+              No dispones de tarjetas contratadas. Puedes solicitar una en la página de inicio.
+            </div>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- Insurance Column (1/3 width) -->
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold text-zinc-100">Mis Seguros</h2>
+          <a href="/simulador" class="text-xs text-sky-400 hover:underline font-semibold">+ Nuevo</a>
+        </div>
+
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-4">
+          <% if (cliente.seguros && cliente.seguros.length > 0) { %>
+            <div class="space-y-3">
+              <% cliente.seguros.forEach(seguro => { %>
+                <div class="flex items-center gap-3 bg-zinc-950 border border-zinc-800/60 p-3.5 rounded-xl">
+                  <div class="w-8 h-8 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 border border-sky-500/20">
+                    <% if (seguro.includes("Vida")) { %>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                    <% } else if (seguro.includes("Vehículo")) { %>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                    <% } else if (seguro.includes("Hogar")) { %>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <% } else { %>
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <% } %>
+                  </div>
+                  <div class="space-y-0.5">
+                    <div class="text-xs font-bold text-zinc-200"><%= seguro %></div>
+                    <div class="text-[10px] text-zinc-500">Vigente y Cobertura Activa</div>
+                  </div>
+                </div>
+              <% }) %>
+            </div>
+          <% } else { %>
+            <div class="text-center py-6 text-zinc-500 text-sm space-y-2">
+              <p>No tienes seguros contratados.</p>
+              <p class="text-xs text-zinc-600">Configúralos desde el simulador de préstamos.</p>
+            </div>
+          <% } %>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Recent Transactions Table -->
+    <div class="space-y-4">
+      <div class="flex justify-between items-center">
+        <h2 class="text-lg font-bold text-zinc-100">Historial Reciente de Movimientos</h2>
+        <span class="text-xs text-zinc-500 font-medium">Últimas transacciones</span>
+      </div>
+
+      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-zinc-800 text-zinc-500 text-xs font-semibold uppercase tracking-wider bg-zinc-950/40">
+                <th class="py-4 px-6">Referencia / ID</th>
+                <th class="py-4 px-6">Fecha</th>
+                <th class="py-4 px-6">Descripción</th>
+                <th class="py-4 px-6 text-right">Monto</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-800 text-sm font-medium">
+              <% if (cliente.transacciones && cliente.transacciones.length > 0) { %>
+                <% cliente.transacciones.forEach(tx => { 
+                  const esCredito = tx.tipo === 'Credito' || tx.monto > 0;
+                  const formattedMonto = (Math.abs(tx.monto)).toLocaleString('es-DO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                %>
+                  <tr class="hover:bg-zinc-950/20 transition-colors">
+                    <td class="py-4 px-6 text-zinc-500 font-mono text-xs"><%= tx.id %></td>
+                    <td class="py-4 px-6 text-zinc-400 text-xs"><%= new Date(tx.fecha).toLocaleDateString('es-DO') %></td>
+                    <td class="py-4 px-6 text-zinc-200"><%= tx.descripcion %></td>
+                    <td class="py-4 px-6 text-right <%= esCredito ? 'text-emerald-500' : 'text-zinc-400' %> font-mono">
+                      <%= esCredito ? '+' : '-' %>DOP <%= formattedMonto %>
+                    </td>
+                  </tr>
+                <% }) %>
+              <% } else { %>
+                <tr>
+                  <td colspan="4" class="py-8 text-center text-zinc-500">
+                    Aún no se registran movimientos en estas cuentas.
+                  </td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Benefits Modal -->
+  <div id="benefits-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-6">
+    <div class="bg-zinc-900 border border-zinc-800 max-w-sm w-full rounded-2xl p-6 space-y-6 shadow-2xl">
+      <div class="space-y-2">
+        <h3 id="modal-card-title" class="text-lg font-bold text-zinc-100">Beneficios de la Tarjeta</h3>
+        <p class="text-xs text-zinc-400 uppercase tracking-widest font-mono">WATERBANK PREMIUM CARD</p>
+      </div>
+      <div class="space-y-3 text-sm text-zinc-300" id="modal-card-desc">
+        <!-- Dyn content -->
+      </div>
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-lg btn-sky-minimal text-xs font-bold shadow-md">
+          Aceptar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Include -->
+  <%- include('partials/footer') %>
+
+  <!-- Page Interactivity Scripts -->
+  <script>
+    function toggleFreeze(index) {
+      const cardBody = document.getElementById(`card-body-${index}`);
+      const btn = document.getElementById(`btn-freeze-${index}`);
+      
+      const isFrozen = cardBody.classList.contains('grayscale');
+      if (isFrozen) {
+        cardBody.classList.remove('grayscale', 'opacity-60');
+        btn.textContent = 'Congelar Tarjeta';
+        btn.classList.remove('border-sky-500/30', 'text-sky-400');
+      } else {
+        cardBody.classList.add('grayscale', 'opacity-60');
+        btn.textContent = 'Descongelar Tarjeta';
+        btn.classList.add('border-sky-500/30', 'text-sky-400');
+      }
+    }
+
+    function showBenefits(tipo, limite) {
+      const modal = document.getElementById('benefits-modal');
+      const title = document.getElementById('modal-card-title');
+      const desc = document.getElementById('modal-card-desc');
+      
+      title.innerText = tipo;
+      
+      let benefitsHTML = '';
+      if (tipo.includes('Start')) {
+        benefitsHTML = `
+          <p>• <strong>RD$ 0.00</strong> de costo de emisión y renovación anual.</p>
+          <p>• Tasa preferencial para financiamiento estudiantil.</p>
+          <p>• Seguro integrado contra compras duplicadas o fraudulentas.</p>
+          <p>• Límite asignado: <strong>DOP ${limite.toLocaleString('es-DO')}</strong>.</p>
+        `;
+      } else if (tipo.includes('Select')) {
+        benefitsHTML = `
+          <p>• <strong>3% de devolución (Cashback)</strong> en supermercados, estaciones de combustible y farmacias.</p>
+          <p>• Acumulación acelerada de Puntos Water.</p>
+          <p>• Límite asignado: <strong>DOP ${limite.toLocaleString('es-DO')}</strong>.</p>
+        `;
+      } else if (tipo.includes('Elite')) {
+        benefitsHTML = `
+          <p>• Acceso ilimitado y gratuito a salones VIP Lounge en aeropuertos.</p>
+          <p>• Concierge corporativo dedicado 24/7.</p>
+          <p>• Seguro de asistencia médica internacional de hasta USD 150k.</p>
+          <p>• Límite asignado: <strong>DOP ${limite.toLocaleString('es-DO')}</strong>.</p>
+        `;
+      } else if (tipo.includes('Ahorro')) {
+        benefitsHTML = `
+          <p>• Vinculada directamente a tu cuenta de ahorros principal.</p>
+          <p>• Herramienta digital para configurar metas de ahorro automáticas.</p>
+          <p>• Comisiones del 0% por consulta de balance en cajeros nacionales.</p>
+        `;
+      } else if (tipo.includes('Business')) {
+        benefitsHTML = `
+          <p>• Límites diarios de retiro y consumo extendidos para gestiones comerciales.</p>
+          <p>• Reportes categorizados para contabilidad de compras corporativas.</p>
+        `;
+      } else if (tipo.includes('Pet-Friendly')) {
+        benefitsHTML = `
+          <p>• <strong>Seguro veterinario de emergencia</strong> integrado sin cargo mensual.</p>
+          <p>• 15% de descuento en tiendas de mascotas y clínicas afiliadas.</p>
+          <p>• Un porcentaje de tus consumos es donado a albergues de rescate locales.</p>
+        `;
+      }
+
+      desc.innerHTML = benefitsHTML;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('benefits-modal');
+      modal.classList.remove('flex');
+      modal.classList.add('hidden');
+    }
+  </script>
+
+  <!-- Script de Gráficos Financieros -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const ctx = document.getElementById('financialChart');
+      if (!ctx) return;
+
+      const clientId = "<%= cliente.idClient %>";
+      let chartType = 'line';
+      let chartData = {};
+      let chartOptions = {};
+
+      if (clientId === '101001') {
+        // Profesora: Crecimiento de Ahorros constante
+        chartType = 'line';
+        chartData = {
+          labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'],
+          datasets: [{
+            label: 'Saldo de Ahorros (DOP)',
+            data: [120000, 150000, 180000, 200000, 220000, 245000],
+            borderColor: '#0ea5e9', // sky-500
+            backgroundColor: 'rgba(14, 165, 233, 0.1)',
+            fill: true,
+            tension: 0.4,
+            borderWidth: 3
+          }]
+        };
+        chartOptions = {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: '#e4e4e7', font: { family: 'Inter' } } }
+          },
+          scales: {
+            x: { grid: { color: '#27272a' }, ticks: { color: '#a1a1aa' } },
+            y: { grid: { color: '#27272a' }, ticks: { color: '#a1a1aa' } }
+          }
+        };
+      } else if (clientId === '202002') {
+        // Ángel - Mal Manejo: Tarjeta de Crédito sobregirada
+        chartType = 'bar';
+        chartData = {
+          labels: ['Deuda Aura Select', 'Crédito Disponible'],
+          datasets: [{
+            data: [49800, 200],
+            backgroundColor: [
+              'rgba(239, 68, 68, 0.75)', // rose-500
+              'rgba(16, 185, 129, 0.75)' // emerald-500
+            ],
+            borderColor: [
+              '#ef4444',
+              '#10b981'
+            ],
+            borderWidth: 1
+          }]
+        };
+        chartOptions = {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: { grid: { color: '#27272a' }, ticks: { color: '#a1a1aa' } },
+            y: { grid: { color: '#27272a' }, ticks: { color: '#a1a1aa' }, max: 50000 }
+          }
+        };
+      } else if (clientId === '303003') {
+        // Paniagua - Comercial Pyme: Revenue vs Expenses
+        chartType = 'bar';
+        chartData = {
+          labels: ['Abr', 'May', 'Jun'],
+          datasets: [
+            {
+              label: 'Ingresos por Ventas',
+              data: [310000, 380000, 350000],
+              backgroundColor: 'rgba(14, 165, 233, 0.75)', // sky-500
+              borderColor: '#0ea5e9',
+              borderWidth: 1
+            },
+            {
+              label: 'Pagos a Proveedores / Nómina',
+              data: [280000, 290000, 315000],
+              backgroundColor: 'rgba(244, 63, 94, 0.75)', // rose-500
+              borderColor: '#f43f5e',
+              borderWidth: 1
+            }
+          ]
+        };
+        chartOptions = {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: '#e4e4e7', font: { family: 'Inter' } } }
+          },
+          scales: {
+            x: { grid: { color: '#27272a' }, ticks: { color: '#a1a1aa' } },
+            y: { grid: { color: '#27272a' }, ticks: { color: '#a1a1aa' } }
+          }
+        };
+      } else if (clientId === '404004') {
+        // Kenly - Estudiante: Ahorros escolares constantes
+        chartType = 'line';
+        chartData = {
+          labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'],
+          datasets: [{
+            label: 'Ahorro Escolar (DOP)',
+            data: [5000, 7500, 11000, 14000, 16500, 18500],
+            borderColor: '#38bdf8', // sky-400
+            backgroundColor: 'rgba(56, 189, 248, 0.1)',
+            fill: true,
+            tension: 0.4,
+            borderWidth: 2
+          }]
+        };
+        chartOptions = {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: '#e4e4e7', font: { family: 'Inter' } } }
+          },
+          scales: {
+            x: { grid: { color: '#27272a' }, ticks: { color: '#a1a1aa' } },
+            y: { grid: { color: '#27272a' }, ticks: { color: '#a1a1aa' } }
+          }
+        };
+      } else if (clientId === '505005') {
+        // Winanyer - Robótica y Mascotas: Distribución de Consumos mensuales
+        chartType = 'bar';
+        chartData = {
+          labels: ['Mascotas', 'Alimentación', 'Ocio/Streaming', 'Alquiler/Servicios'],
+          datasets: [{
+            label: 'Gastos de este Mes (DOP)',
+            data: [10000, 12000, 4500, 22000],
+            backgroundColor: [
+              'rgba(99, 102, 241, 0.75)', // indigo-500
+              'rgba(14, 165, 233, 0.75)', // sky-500
+              'rgba(244, 63, 94, 0.75)',  // rose-500
+              'rgba(16, 185, 129, 0.75)'  // emerald-500
+            ],
+            borderColor: ['#6366f1', '#0ea5e9', '#f43f5e', '#10b981'],
+            borderWidth: 1
+          }]
+        };
+        chartOptions = {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: { grid: { color: '#27272a' }, ticks: { color: '#a1a1aa' } },
+            y: { grid: { color: '#27272a' }, ticks: { color: '#a1a1aa' } }
+          }
+        };
+      } else if (clientId === '606006') {
+        // Lia - Ahorro Laptop: Ingresos y Ahorros de Laptop
+        chartType = 'line';
+        chartData = {
+          labels: ['Feb', 'Mar', 'Abr', 'May', 'Jun'],
+          datasets: [{
+            label: 'Ahorro Acumulado Laptop (DOP)',
+            data: [35000, 48000, 62000, 78000, 92000],
+            borderColor: '#f59e0b', // amber-500
+            backgroundColor: 'rgba(245, 158, 11, 0.1)',
+            fill: true,
+            tension: 0.3,
+            borderWidth: 3
+          }]
+        };
+        chartOptions = {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: '#e4e4e7', font: { family: 'Inter' } } }
+          },
+          scales: {
+            x: { grid: { color: '#27272a' }, ticks: { color: '#a1a1aa' } },
+            y: { grid: { color: '#27272a' }, ticks: { color: '#a1a1aa' } }
+          }
+        };
+      }
+
+      new Chart(ctx, {
+        type: chartType,
+        data: chartData,
+        options: chartOptions
+      });
+    });
+  </script>
+
+</body>
+</html>

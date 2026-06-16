@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaterBank | Transferencias Ejecutivas</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-zinc-950 text-zinc-100 flex flex-col min-h-screen">
+
+  <!-- Header Include (Oculto al imprimir gracias a la clase no-print) -->
+  <%- include('partials/header') %>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-4xl mx-auto px-6 py-10 w-full space-y-8">
+    
+    <!-- Title Area (Oculto al imprimir) -->
+    <div class="space-y-2 no-print">
+      <div class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Transacciones Monetarias</div>
+      <h1 class="text-3xl font-extrabold text-zinc-100 tracking-tight">Transferencias de Fondos</h1>
+      <p class="text-zinc-400 text-sm max-w-2xl leading-relaxed">
+        Realiza envíos de fondos al instante a cuentas propias o de terceros, así como transferencias interbancarias vía red ACH / LBTR.
+      </p>
+    </div>
+
+    <!-- Alert Messages (Oculto al imprimir) -->
+    <% if (error) { %>
+      <div class="bg-red-950/20 border border-red-900/40 text-red-400 text-sm px-4 py-3 rounded-xl flex items-center gap-2 no-print">
+        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+        <span><%= error %></span>
+      </div>
+    <% } %>
+
+    <% if (success && !comprobante) { %>
+      <div class="bg-emerald-950/20 border border-emerald-500/40 text-emerald-400 text-sm px-4 py-3 rounded-xl flex items-center gap-2 no-print">
+        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <span><%= success %></span>
+      </div>
+    <% } %>
+
+    <!-- Comprobante Ejecutivo (Visible al completarse con éxito, y formateado para imprimir) -->
+    <% if (comprobante) { %>
+      <div id="comprobante-impresion" class="bg-white text-zinc-900 border border-zinc-200 rounded-2xl p-8 space-y-6 shadow-lg max-w-xl mx-auto">
+        
+        <!-- Recibo Header -->
+        <div class="flex justify-between items-center border-b border-zinc-200 pb-4">
+          <div class="space-y-1">
+            <h3 class="text-xs font-semibold uppercase tracking-widest text-zinc-400">Comprobante de Transferencia</h3>
+            <div class="text-xl font-bold tracking-[0.15em] text-zinc-900 flex items-center gap-1.5">
+              <svg class="w-5 h-5 text-sky-600 fill-current" viewBox="0 0 24 24">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              </svg>
+              WATERBANK
+            </div>
+          </div>
+          <div class="text-right text-xs text-zinc-500 space-y-0.5">
+            <div>Referencia: <span class="font-mono font-bold text-zinc-800"><%= comprobante.referencia %></span></div>
+            <div>Fecha: <%= comprobante.fecha %></div>
+          </div>
+        </div>
+
+        <!-- Recibo Status Badge -->
+        <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl p-3 text-center text-xs font-bold uppercase tracking-wider">
+          <%= comprobante.estado %>
+        </div>
+
+        <!-- Recibo Details -->
+        <div class="space-y-4 text-xs">
+          
+          <div class="grid grid-cols-2 py-1.5 border-b border-zinc-100">
+            <span class="text-zinc-500 font-medium">Cuenta Origen:</span>
+            <span class="text-right font-mono font-semibold text-zinc-800"><%= comprobante.cuentaOrigen %> (<%= comprobante.tipoCuentaOrigen %>)</span>
+          </div>
+
+          <div class="grid grid-cols-2 py-1.5 border-b border-zinc-100">
+            <span class="text-zinc-500 font-medium">Tipo de Operación:</span>
+            <span class="text-right font-semibold text-zinc-800"><%= comprobante.tipoTransferencia %></span>
+          </div>
+
+          <div class="grid grid-cols-2 py-1.5 border-b border-zinc-100">
+            <span class="text-zinc-500 font-medium">Banco Destino:</span>
+            <span class="text-right font-semibold text-zinc-800"><%= comprobante.bancoDestino %></span>
+          </div>
+
+          <div class="grid grid-cols-2 py-1.5 border-b border-zinc-100">
+            <span class="text-zinc-500 font-medium">Cuenta Destinatario:</span>
+            <span class="text-right font-mono font-semibold text-zinc-800"><%= comprobante.cuentaDestino %></span>
+          </div>
+
+          <div class="grid grid-cols-2 py-1.5 border-b border-zinc-100">
+            <span class="text-zinc-500 font-medium">Beneficiario:</span>
+            <span class="text-right font-semibold text-zinc-800"><%= comprobante.beneficiario %></span>
+          </div>
+
+          <div class="grid grid-cols-2 py-1.5 border-b border-zinc-100">
+            <span class="text-zinc-500 font-medium">Concepto:</span>
+            <span class="text-right text-zinc-700"><%= comprobante.concepto %></span>
+          </div>
+
+          <!-- Monto Destacado -->
+          <div class="grid grid-cols-2 pt-3 text-sm">
+            <span class="text-zinc-900 font-bold">Monto Transferido:</span>
+            <span class="text-right font-mono font-extrabold text-zinc-900">
+              DOP <%= comprobante.monto.toLocaleString('es-DO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
+            </span>
+          </div>
+
+        </div>
+
+        <!-- Recibo Footer Actions -->
+        <div class="pt-6 border-t border-zinc-100 flex gap-3 no-print">
+          <button 
+            type="button" 
+            onclick="window.print()"
+            class="flex-1 py-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs text-center shadow-md transition-all"
+          >
+            Imprimir Comprobante
+          </button>
+          <a 
+            href="/dashboard"
+            class="flex-1 py-3 rounded-lg border border-zinc-300 hover:border-zinc-400 text-zinc-700 font-semibold text-xs text-center transition-all"
+          >
+            Volver al Panel
+          </a>
+        </div>
+
+      </div>
+    <% } %>
+
+    <!-- Formulario de Transferencias (Oculto al imprimir) -->
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 md:p-8 space-y-6 no-print <%= comprobante ? 'hidden' : '' %>">
+      <h2 class="text-md font-bold text-zinc-200 border-b border-zinc-800 pb-3">Instrucciones de Envío</h2>
+
+      <form action="/transferencias" method="POST" class="space-y-6">
+        
+        <!-- Cuenta Origen -->
+        <div class="space-y-2">
+          <label for="cuentaOrigen" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Cuenta de Origen</label>
+          <select 
+            name="cuentaOrigen" 
+            id="cuentaOrigen" 
+            class="w-full bg-zinc-950 border border-zinc-800 focus:border-sky-500/50 rounded-xl px-4 py-3 text-zinc-200 outline-none transition-all text-sm font-semibold cursor-pointer"
+          >
+            <% cliente.cuentas.forEach(cuenta => { %>
+              <option value="<%= cuenta.numeroCuenta %>">
+                <%= cuenta.tipo %> - <%= cuenta.numeroCuenta %> (Balance: DOP <%= cuenta.saldo.toLocaleString('es-DO') %>)
+              </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <!-- Tipo de Transferencia -->
+        <div class="space-y-2">
+          <label for="tipoTransferencia" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Destino de la Transferencia</label>
+          <div class="grid grid-cols-2 gap-4">
+            <label class="flex items-center gap-3 bg-zinc-950 border border-zinc-800/80 p-4 rounded-xl cursor-pointer select-none">
+              <input type="radio" name="tipoTransferencia" value="mismo" checked class="accent-sky-500" id="radioMismo">
+              <span class="text-xs font-semibold text-zinc-300">Cuentas WaterBank</span>
+            </label>
+            <label class="flex items-center gap-3 bg-zinc-950 border border-zinc-800/80 p-4 rounded-xl cursor-pointer select-none">
+              <input type="radio" name="tipoTransferencia" value="otro" class="accent-sky-500" id="radioOtro">
+              <span class="text-xs font-semibold text-zinc-300">ACH / Otros Bancos</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Form Fields (Interbanking / Mismo Banco options toggled via JS) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Banco Destino -->
+          <div class="space-y-2" id="divBanco">
+            <label for="bancoDestino" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Banco del Receptor</label>
+            <select 
+              name="bancoDestino" 
+              id="bancoDestino" 
+              class="w-full bg-zinc-950 border border-zinc-800 focus:border-sky-500/50 rounded-xl px-4 py-3 text-zinc-200 outline-none transition-all text-sm font-semibold cursor-pointer"
+            >
+              <option value="Banco Popular Dominicano">Banco Popular Dominicano</option>
+              <option value="Banreservas">Banreservas</option>
+              <option value="BHD León">Banco BHD</option>
+              <option value="Scotiabank">Scotiabank</option>
+              <option value="Asociación Popular">APAP</option>
+            </select>
+          </div>
+
+          <!-- Cuenta Destinataria -->
+          <div class="space-y-2">
+            <label for="cuentaDestino" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Número de Cuenta</label>
+            <input 
+              type="text" 
+              name="cuentaDestino" 
+              id="cuentaDestino" 
+              placeholder="Ej. 1002003006"
+              required
+              class="w-full bg-zinc-950 border border-zinc-800 focus:border-sky-500/50 rounded-xl px-4 py-3 text-zinc-200 placeholder-zinc-800 outline-none transition-all text-sm font-semibold font-mono"
+            >
+          </div>
+
+          <!-- Beneficiario -->
+          <div class="space-y-2">
+            <label for="nombreBeneficiario" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Nombre del Beneficiario</label>
+            <input 
+              type="text" 
+              name="nombreBeneficiario" 
+              id="nombreBeneficiario" 
+              placeholder="Ej. Laura Sánchez"
+              required
+              class="w-full bg-zinc-950 border border-zinc-800 focus:border-sky-500/50 rounded-xl px-4 py-3 text-zinc-200 placeholder-zinc-800 outline-none transition-all text-sm font-semibold"
+            >
+          </div>
+
+          <!-- Monto -->
+          <div class="space-y-2">
+            <label for="monto" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Monto a Enviar (DOP)</label>
+            <input 
+              type="number" 
+              name="monto" 
+              id="monto" 
+              min="100" 
+              step="50"
+              placeholder="0.00"
+              required
+              class="w-full bg-zinc-950 border border-zinc-800 focus:border-sky-500/50 rounded-xl px-4 py-3 text-zinc-200 placeholder-zinc-800 outline-none transition-all text-sm font-bold font-mono"
+            >
+          </div>
+
+        </div>
+
+        <!-- Concepto -->
+        <div class="space-y-2">
+          <label for="concepto" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400">Concepto de Transferencia</label>
+          <input 
+            type="text" 
+            name="concepto" 
+            id="concepto" 
+            placeholder="Ej. Pago de servicios / Transferencia personal"
+            class="w-full bg-zinc-950 border border-zinc-800 focus:border-sky-500/50 rounded-xl px-4 py-3 text-zinc-200 placeholder-zinc-800 outline-none transition-all text-sm font-semibold"
+          >
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-4 flex gap-3">
+          <button type="submit" class="flex-1 py-3.5 rounded-xl btn-sky-minimal text-sm font-bold shadow-md transition-all">
+            Procesar Envío de Fondos
+          </button>
+          <a 
+            href="/dashboard" 
+            class="px-6 py-3.5 rounded-xl border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-zinc-100 text-sm font-semibold transition-all text-center"
+          >
+            Cancelar
+          </a>
+        </div>
+
+      </form>
+    </div>
+
+  </main>
+
+  <!-- Footer Include -->
+  <%- include('partials/footer') %>
+
+  <!-- Radio Button Change Scripts -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const radioMismo = document.getElementById('radioMismo');
+      const radioOtro = document.getElementById('radioOtro');
+      const divBanco = document.getElementById('divBanco');
+      const selectBanco = document.getElementById('bancoDestino');
+
+      function toggleBankSelect() {
+        if (radioMismo.checked) {
+          // Desactivar selector de banco porque es del mismo banco
+          divBanco.style.opacity = '0.4';
+          selectBanco.disabled = true;
+        } else {
+          divBanco.style.opacity = '1';
+          selectBanco.disabled = false;
+        }
+      }
+
+      radioMismo.addEventListener('change', toggleBankSelect);
+      radioOtro.addEventListener('change', toggleBankSelect);
+
+      // Trigger inicial
+      toggleBankSelect();
+    });
+  </script>
+
+</body>
+</html>

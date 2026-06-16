@@ -1,0 +1,42 @@
+<header class="sticky top-0 z-50 bg-zinc-950/85 backdrop-blur-md border-b border-zinc-800/80 no-print">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2 group">
+      <!-- Icono Gota de Agua Azul Premium -->
+      <svg class="w-7 h-7 text-sky-400 fill-current drop-shadow-[0_0_8px_rgba(56,189,248,0.4)] transform group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24">
+        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+      </svg>
+      <span class="text-xl font-extrabold tracking-wider text-zinc-100 group-hover:text-sky-400 transition-colors">
+        Water<span class="text-sky-400 font-medium">Bank</span>
+      </span>
+    </a>
+
+    <!-- Menu Links -->
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400">
+      <a href="/" class="hover:text-zinc-100 transition-colors">Inicio</a>
+      <a href="/#mision-vision" class="hover:text-zinc-100 transition-colors">Misión y Visión</a>
+      <a href="/#servicios" class="hover:text-zinc-100 transition-colors">Servicios</a>
+      <a href="/#tarjetas" class="hover:text-zinc-100 transition-colors">Tarjetas</a>
+      <a href="/#simulador-publico" class="hover:text-zinc-100 transition-colors text-sky-400 font-semibold">Simulador</a>
+      <a href="/#clientes" class="hover:text-zinc-100 transition-colors">Clientes</a>
+      <a href="/#beneficios" class="hover:text-zinc-100 transition-colors">Beneficios</a>
+      <a href="/#contacto" class="hover:text-zinc-100 transition-colors">Contacto</a>
+    </nav>
+
+    <!-- Right Side Actions -->
+    <div class="flex items-center gap-4">
+      <% if (locals.isLogged) { %>
+        <a href="/dashboard" class="px-4 py-2 rounded-lg border border-zinc-800 text-zinc-200 hover:border-sky-500/50 hover:text-sky-500 text-sm font-semibold transition-all">
+          Mi Banca
+        </a>
+        <a href="/logout" class="px-3 py-2 rounded-lg bg-red-950/20 hover:bg-red-950/40 text-red-400 text-sm font-semibold transition-all border border-red-900/10 hover:border-red-900/30 flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+          <span class="hidden sm:inline">Salir</span>
+        </a>
+      <% } else { %>
+        <a href="/login" class="px-5 py-2 rounded-lg btn-sky-minimal text-sm font-bold shadow-sm">
+          Acceso Clientes
+        </a>
+      <% } %>
+    </div>
+  </div>
+</header>

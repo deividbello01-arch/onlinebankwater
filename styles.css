@@ -1,0 +1,352 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #09090b; /* bg-zinc-950 equivalent */
+  color: #f4f4f5; /* text-zinc-100 equivalent */
+}
+
+/* Variables de WaterBank - Enfoque Minimalista Azul */
+:root {
+  --color-bg-dark: #09090b;
+  --color-bg-panel: #18181b; /* bg-zinc-900 equivalent */
+  --color-border-subtle: #27272a; /* border-zinc-800 equivalent */
+  --color-blue-accent: #0284c7; /* sky-600 equivalent */
+  --color-blue-light: #0ea5e9; /* sky-500 equivalent */
+  --blue-gradient-subtle: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+}
+
+/* Efecto de borde azul muy fino */
+.border-sky-subtle {
+  border: 1px solid rgba(14, 165, 233, 0.25);
+}
+
+/* Degradado de Texto Azul Sutil */
+.text-sky-gradient {
+  background: var(--blue-gradient-subtle);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Botón Minimalista Azul Sky */
+.btn-sky-minimal {
+  background: var(--blue-gradient-subtle);
+  color: #09090b;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+.btn-sky-minimal:hover {
+  opacity: 0.92;
+  box-shadow: 0 4px 15px rgba(14, 165, 233, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Botón de borde sutil */
+.btn-outline-sky {
+  border: 1px solid rgba(14, 165, 233, 0.4);
+  color: #0ea5e9;
+  transition: all 0.2s ease-in-out;
+}
+.btn-outline-sky:hover {
+  background: rgba(14, 165, 233, 0.08);
+  border-color: #0284c7;
+}
+
+/* Teclado Virtual Numérico PIN */
+.keypad-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.keypad-btn {
+  background: #18181b;
+  border: 1px solid #27272a;
+  color: #f4f4f5;
+  font-size: 1.25rem;
+  font-weight: 500;
+  padding: 16px 0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.1s ease-in-out;
+  outline: none;
+  user-select: none;
+}
+
+.keypad-btn:active {
+  background: #27272a;
+  transform: scale(0.95);
+  border-color: rgba(14, 165, 233, 0.4);
+}
+
+.keypad-btn-action {
+  background: rgba(14, 165, 233, 0.06);
+  border-color: rgba(14, 165, 233, 0.25);
+  color: #0ea5e9;
+}
+
+.keypad-btn-action:active {
+  background: rgba(14, 165, 233, 0.12);
+}
+
+/* Esquina Transversal Tricolor (Azul, Blanco, Rojo) */
+.card-tricolor-stripe {
+  position: absolute;
+  top: 10px;
+  right: -15px;
+  width: 55px;
+  height: 10px;
+  transform: rotate(45deg);
+  display: flex;
+  z-index: 20;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+.stripe-blue {
+  width: 33.33%;
+  background-color: #002F6C; /* Azul */
+}
+.stripe-white {
+  width: 33.33%;
+  background-color: #FFFFFF; /* Blanco */
+}
+.stripe-red {
+  width: 33.33%;
+  background-color: #CE1126; /* Rojo */
+}
+
+/* Estilos de Tarjetas Físicas Water */
+.card-aura-base {
+  border-radius: 16px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Water Start: Diseño chulo de ondas tecnológicas */
+.card-aura-start {
+  background: linear-gradient(135deg, #0f172a 0%, #1e40af 50%, #3b82f6 100%);
+  color: #f8fafc;
+  position: relative;
+}
+.card-aura-start::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Water Select: Diseño de corrientes de agua de lujo */
+.card-aura-select {
+  background: linear-gradient(135deg, #020617 0%, #0369a1 60%, #0ea5e9 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(14, 165, 233, 0.25);
+}
+.card-aura-select::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 0.02) 10px, rgba(255, 255, 255, 0.02) 20px);
+  pointer-events: none;
+}
+
+/* Water Black Elite: Mármol Negro y Dorado */
+.card-aura-elite {
+  background-color: #0c0a09;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(217, 119, 6, 0.1) 0, transparent 40%), 
+    radial-gradient(at 100% 100%, rgba(0, 0, 0, 0.95) 0, transparent 50%);
+  color: #f4f4f5;
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  position: relative;
+}
+.card-aura-elite::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(135deg, transparent 46%, rgba(217, 119, 6, 0.08) 47%, rgba(252, 246, 186, 0.16) 49%, rgba(217, 119, 6, 0.08) 51%, transparent 52%),
+    linear-gradient(45deg, transparent 20%, rgba(217, 119, 6, 0.04) 22%, rgba(252, 246, 186, 0.08) 23%, rgba(217, 119, 6, 0.04) 24%, transparent 30%);
+  background-size: 240px 240px;
+  pointer-events: none;
+  opacity: 0.9;
+  z-index: 1;
+}
+
+/* Water Ahorro: Verde esmeralda fluido */
+.card-aura-ahorro {
+  background: linear-gradient(135deg, #022c22 0%, #047857 50%, #0ea5e9 100%);
+  color: #e6fbf4;
+  position: relative;
+}
+.card-aura-ahorro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Water Business Pro: Azul marino profundo e institucional */
+.card-aura-business {
+  background: linear-gradient(135deg, #090d1f 0%, #1e3a8a 60%, #1d4ed8 100%);
+  color: #eff6ff;
+  position: relative;
+}
+.card-aura-business::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(0deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+/* Water Pet-Friendly: Translúcido con siluetas de perros */
+.card-aura-pet {
+  background: rgba(24, 24, 27, 0.6); /* Translúcido */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  position: relative;
+}
+.card-aura-pet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  /* Patrón SVG con varias siluetas de perros estilizados */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M10 12c1.5 0 2.5-1 2.5-2.5S11.5 7 10 7 7.5 8 7.5 9.5 8.5 12 10 12zm0 2c-2.5 0-4.5-2-4.5-4.5S7.5 5 10 5s4.5 2 4.5 4.5S12.5 14 10 14zm35-2c1.5 0 2.5-1 2.5-2.5S46.5 7 45 7s-2.5 1-2.5 2.5 1 2.5 2.5 2.5zm0 2c-2.5 0-4.5-2-4.5-4.5S42.5 5 45 5s4.5 2 4.5 4.5S47.5 14 45 14zM22 35c0-3.3 2.7-6 6-6s6 2.7 6 6-2.7 6-6 6-6-2.7-6-6zm2-8c-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4-1.8-4-4-4zm15 15c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 1.5c-2 0-3.5-1.5-3.5-3.5s1.5-3.5 3.5-3.5 3.5 1.5 3.5 3.5-1.5 3.5-3.5 3.5zM12 45c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 1.5c-2 0-3.5-1.5-3.5-3.5s1.5-3.5 3.5-3.5 3.5 1.5 3.5 3.5-1.5 3.5-3.5 3.5z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Tarjeta Chip y Logo */
+.card-chip {
+  width: 38px;
+  height: 28px;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  border-radius: 4px;
+  opacity: 0.85;
+}
+
+/* Estructura para el scroll de transacciones */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: #09090b;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 3px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Estilos de Impresión */
+@media print {
+  /* Ocultar todo lo que no sea el comprobante */
+  body * {
+    visibility: hidden;
+    background: white !important;
+    color: black !important;
+  }
+  
+  #comprobante-impresion, #comprobante-impresion * {
+    visibility: visible;
+  }
+  
+  #comprobante-impresion {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none !important;
+    box-shadow: none !important;
+    background: #f8fafc !important; /* Gris muy claro */
+    color: #0f172a !important;
+    padding: 2rem !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   WaterBank Premium Animations & Scroll Reveal
+   ========================================================================== */
+
+/* Animación de flotación suave para tarjetas físicas */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+.animate-float-card {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+/* Efecto de brillo de tarjeta al pasar el cursor */
+.card-aura-base::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: 0.75s;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.card-aura-base:hover::before {
+  left: 150%;
+}
+
+/* Motor de Scroll Reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.reveal-on-scroll.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Micro-transiciones adicionales */
+.hover-scale-premium {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-scale-premium:hover {
+  transform: scale(1.025);
+  box-shadow: 0 10px 30px -10px rgba(14, 165, 233, 0.15);
+}
+
